@@ -105,6 +105,8 @@ function createField(canvas, { origin = null, colors = panelColors(canvas), cons
   if (!reduced) {
     const host = constellation ? window : canvas.parentElement;
     host.addEventListener('pointermove', (event) => {
+      // A finger is not a cursor: on touch it would stay put and keep the grid redrawing while you scroll
+      if (event.pointerType === 'touch') return;
       const box = canvas.getBoundingClientRect();
       pointer = { x: event.clientX - box.left, y: event.clientY - box.top };
       kick();
@@ -564,6 +566,19 @@ answerBox.addEventListener('click', (event) => {
 });
 
 new ResizeObserver(() => { fitInput(); placeLoop(); }).observe(document.querySelector('.stage'));
+
+// The agent's steps make the hero grow and shrink while it answers. Browsers are meant to
+// keep your place when that happens above you, but Safari doesn't, so the page jumped.
+// The stylesheet turns that off everywhere and this keeps your place the same way in all of them.
+{
+  const hero = document.querySelector('.console');
+  let heroHeight = hero.offsetHeight;
+  new ResizeObserver(() => {
+    const grew = hero.offsetHeight - heroHeight;
+    heroHeight += grew;
+    if (grew && hero.getBoundingClientRect().bottom - grew <= 0) scrollBy(0, grew);
+  }).observe(hero);
+}
 document.fonts?.ready.then(() => { fitInput(); placeLoop(); });
 
 /* ---------- Exhibits light up the background as they scroll past ---------- */
@@ -1005,10 +1020,12 @@ const GROOVES = [
     notes: [[0, 0, 1], [3, 0], [6, 0], [8, -2], [11, -2], [14, -1]],
   },
   {
-    name: 'Amapiano', bpm: 112, swing: 0.56, root: 41, bass: 'log', label: '#7FE06A',
-    why: 'The log drum is the tune here. It plays between the kicks, over shakers that never stop.',
-    rows: { kick: 'x...x...x...x...', clap: '....x.......x...', tom: '..x...x...x...xx', shaker: 'oxXooxXooxXooxXx' },
-    notes: [[3, 0, 1], [6, 0], [10, 4], [11, 3, 0, 1], [14, 0]],
+    name: 'Afrobeat', bpm: 104, swing: 0.56, root: 33, scale: 'major', bass: 'synth', sleeve: 'rim', label: '#7FE06A',
+    why: 'The kick never lands on every beat, so the groove rolls. The rim plays a 3-3-2 clave and the piano answers it off the beat.',
+    rows: { kick: 'x......x..x.....', rim: 'x..x..x...x.x...', keys: '..X..x....X..x..', shaker: 'oxXxoxXxoxXxoxXx' },
+    notes: [[0, 0], [3, 0], [7, 4], [10, 5, 1], [14, 4]],
+    // Piano chords by the step they start on, as scale degrees: A for half a bar, then F sharp minor
+    chords: { 0: 0, 8: 5 },
   },
   {
     name: 'UK drill', bpm: 142, swing: 0.52, root: 28, bass: '808', label: '#FF8A3D',
@@ -1018,10 +1035,10 @@ const GROOVES = [
   },
 ];
 const GB_PARTS = {
-  kick: ['Kick', '#F85581'], bass: ['Bass', '#F4E151'], clap: ['Clap', '#FF96D3'], snare: ['Snare', '#FFB848'], rim: ['Rim', '#7A97FB'],
-  tom: ['Tom', '#C67EFF'], closedHat: ['Hat', '#61E4CD'], openHat: ['Open hat', '#47C3F7'], shaker: ['Shaker', '#7FE06A'],
+  kick: ['Kick', '#F85581'], bass: ['Bass', '#F4E151'], keys: ['Piano', '#C67EFF'], clap: ['Clap', '#FF96D3'], snare: ['Snare', '#FFB848'], rim: ['Rim', '#7A97FB'],
+  closedHat: ['Hat', '#61E4CD'], openHat: ['Open hat', '#47C3F7'], shaker: ['Shaker', '#7FE06A'],
 };
-const GB_ORDER = ['kick', 'bass', 'clap', 'snare', 'rim', 'tom', 'closedHat', 'openHat', 'shaker'];
+const GB_ORDER = ['kick', 'bass', 'keys', 'clap', 'snare', 'rim', 'closedHat', 'openHat', 'shaker'];
 const GB_RADII = [108, 150, 192, 234, 276];
 const GB_VELOCITY = { hit: 0.8, accent: 1, ghost: 0.35 };
 const SVG_NS = 'http://www.w3.org/2000/svg';
@@ -1126,8 +1143,8 @@ function buildCrate() {
     sleeve.style.setProperty('--label', groove.label);
     const art = Object.assign(document.createElement('span'), { className: 'art' });
     const svg = svgEl('svg', { viewBox: '-345 -345 690 690', 'aria-hidden': 'true' });
-    // The sleeve shows only what defines the genre: the kick inside, the backbeat or log drum outside
-    const outer = groove.bass === 'log' ? 'bass' : gbBeats[i].snare ? 'snare' : 'clap';
+    // The sleeve shows only what defines the genre: the kick inside, the backbeat or clave outside
+    const outer = groove.sleeve || (gbBeats[i].snare ? 'snare' : 'clap');
     [['kick', 120], [outer, 230]].forEach(([part, radius]) => gbBeats[i][part].forEach((hit, step) => {
       if (hit) svg.append(svgEl('path', { d: ringArc(radius, step, 14), style: 'stroke-width:46' }));
     }));
@@ -1207,10 +1224,10 @@ function gbHiss(t, { type = 'highpass', freq, q = 0.7, peak, decay, attack }) {
   return env;
 }
 
-const MINOR = [0, 2, 3, 5, 7, 8, 10];
+const SCALES = { minor: [0, 2, 3, 5, 7, 8, 10], major: [0, 2, 4, 5, 7, 9, 11] };
 function bassFreq(groove, degree) {
   const octave = Math.floor(degree / 7);
-  const midi = groove.root + octave * 12 + MINOR[degree - octave * 7];
+  const midi = groove.root + octave * 12 + SCALES[groove.scale || 'minor'][degree - octave * 7];
   return 440 * 2 ** ((midi - 69) / 12);
 }
 
@@ -1222,7 +1239,6 @@ const GB_VOICES = {
     gbHiss(t + 0.03, { type: 'bandpass', freq: 1300, q: 0.9, peak: v * 0.6, decay: 0.17 });
   },
   rim: (t, v) => { gbTone(t, { type: 'triangle', from: 1750, to: 1150, drop: 0.02, peak: v * 0.5, decay: 0.035 }); gbHiss(t, { type: 'bandpass', freq: 3200, peak: v * 0.25, decay: 0.02 }); },
-  tom: (t, v) => gbTone(t, { from: 210, to: 125, drop: 0.12, peak: v * 0.55, decay: 0.2 }),
   closedHat: (t, v) => {
     gbOpenHat?.gain.cancelScheduledValues(t);
     gbOpenHat?.gain.setTargetAtTime(0.0001, t, 0.012);
@@ -1230,6 +1246,16 @@ const GB_VOICES = {
     gbHiss(t, { freq: 8200, peak: v * 0.3, decay: 0.045 });
   },
   openHat: (t, v) => { gbOpenHat = gbHiss(t, { freq: 7400, peak: v * 0.27, decay: 0.26 }); },
+  // A soft electric piano: each chord note is a sine with a quieter octave above it
+  keys: (t, v, hit, step, groove) => {
+    const starts = Object.keys(groove.chords || { 0: 0 }).map(Number).filter((at) => at <= step);
+    const root = (groove.chords || { 0: 0 })[Math.max(0, ...starts)];
+    [0, 2, 4].forEach((third) => {
+      const freq = bassFreq(groove, root + third) * 4;
+      gbTone(t, { from: freq, peak: v * 0.13, decay: 0.32 });
+      gbTone(t, { from: freq * 2, peak: v * 0.035, decay: 0.12 });
+    });
+  },
   shaker: (t, v) => gbHiss(t, { type: 'bandpass', freq: 6200, q: 0.8, peak: v * 0.28, decay: 0.06, attack: 0.018 }),
   bass: (t, v, hit, step, groove) => {
     const freq = bassFreq(groove, hit.note ?? 0);
@@ -1237,9 +1263,6 @@ const GB_VOICES = {
     if (groove.bass === 'synth') {
       gbTone(t, { from: freq, peak: v * 0.35, decay: 0.2 });
       osc = gbTone(t, { type: 'sawtooth', from: freq * 2, peak: v * 0.26, decay: 0.19, filter: 420 });
-    } else if (groove.bass === 'log') {
-      osc = gbTone(t, { from: freq * 2.1, to: freq, drop: 0.035, peak: v * 0.62, decay: 0.34 });
-      gbTone(t, { type: 'triangle', from: freq * 3, to: freq * 2, drop: 0.03, peak: v * 0.2, decay: 0.12 });
     } else {
       osc = gbTone(t, { from: freq, peak: v * 0.6, decay: 0.6 });
       gbTone(t, { type: 'triangle', from: freq * 2, peak: v * 0.22, decay: 0.42, filter: 300 });
@@ -1324,6 +1347,7 @@ function gbStop() {
 }
 
 function pickGroove(index) {
+  if (index === gbNow && gbTimer) { gbStop(); return; }
   if (index !== gbNow) {
     const turn = gbTimer ? (gbCtx.currentTime - gbBarStart) / gbBar() : 0;
     gbNow = index;
@@ -2447,8 +2471,10 @@ function decode(el) {
   }, 28);
 }
 
+// Phones skip the fly-in: on a quick scroll the cards would arrive late, in a stutter
+const flyIn = !reduced && matchMedia('(min-width: 861px) and (pointer: fine)').matches;
 if (!reduced) {
-  root.classList.add('reveal-ready');
+  if (flyIn) root.classList.add('reveal-ready');
   const revealer = new IntersectionObserver((entries) => {
     for (const entry of entries) {
       if (!entry.isIntersecting) continue;
@@ -2468,6 +2494,8 @@ if (!reduced) {
 if (finePointer && !reduced) {
   document.querySelectorAll('.chapter .ex').forEach((card) => {
     if (getComputedStyle(card).backgroundColor === 'rgba(0, 0, 0, 0)') return;
+    // Cards you play with stay flat, so they hold still under the pointer
+    if (card.matches('.ex-groove, .ex-plot')) return;
     card.classList.add('tilt');
     card.append(Object.assign(document.createElement('span'), { className: 'tilt-glare' }));
     card.addEventListener('pointermove', (e) => {

@@ -533,6 +533,9 @@ kbd {
 }
 .desk-head p { margin-top: 1rem; font: 400 1.35rem/1.4 var(--serif); font-style: italic; color: var(--ink-2); max-width: 36ch; }
 
+/* The script keeps your place when the hero changes height above you */
+html { overflow-anchor: none; }
+
 /* Timeline ruler */
 .ruler {
   list-style: none;
@@ -1124,6 +1127,13 @@ kbd {
 }
 
 @media (max-width: 600px) {
+  /* Phone header: logo and tools share the top row, then what I'm doing, then profiles */
+  .bar { gap: 0.9rem 0.75rem; }
+  .bar .mark { order: 0; }
+  .bar-tools { order: 1; }
+  .bar .now { order: 2; flex-basis: 100%; }
+  .bar nav { order: 3; }
+  .console > .field { display: none; }
   .specimen, .ranker { grid-template-columns: minmax(0, 1fr); }
   .paper-stack { height: 27rem; }
   .sheet { padding: 1.5rem 1.25rem; }
@@ -1473,7 +1483,9 @@ kbd {
   .gb-sleeve[aria-pressed="true"] .art::before { transform: translateY(-24%); }
   .gb-crate { padding-top: 0.75rem; }
   .gb-parts { padding-right: 0; }
-  .gb-part { padding: 0.6rem 0.8rem; }
+  .gb-parts { gap: 0.3rem; }
+  .gb-part { gap: 0.3rem; padding: 0.55rem 0.5rem; font-size: 0.75rem; white-space: nowrap; }
+  .gb-part::before { width: 0.5rem; height: 0.5rem; }
   .plot-read { grid-template-columns: minmax(0, 1fr); }
   .plot-read dd:not(.plot-goal) { min-height: 0; }
   .plot-step { flex-direction: column; gap: 0.2rem; }
@@ -1661,12 +1673,12 @@ kbd {
 .reveal-ready .ex.in.settled { transition: transform 0.25s ease-out; }
 
 /* Card tilt with a moving glare */
-.tilt { transform-style: preserve-3d; will-change: transform; }
+.tilt { will-change: transform; }
 .tilt-glare { position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: radial-gradient(420px circle at var(--gx, 50%) var(--gy, 50%), rgba(255, 255, 255, 0.16), transparent 45%); opacity: 0; transition: opacity 0.3s; z-index: 3; }
 .tilt:hover .tilt-glare { opacity: 1; }
 
 @media (max-width: 600px) { .field-row { grid-template-columns: 1fr; } }
-@media (hover: none), (pointer: coarse) { .cursor { display: none; } }
+@media (hover: none), (pointer: coarse) { .cursor, .kbd-hint { display: none; } }
 @media (prefers-reduced-motion: reduce) {
   .reveal-ready .ex, .reveal-ready .chapter-head, .reveal-ready .edu { opacity: 1; transform: none; }
   .mailbox::before, .send.flying .plane { animation: none; }
