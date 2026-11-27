@@ -40,7 +40,7 @@ jobs:
           [ -f sitemap.xml ] && cp sitemap.xml _site/ || true
           [ -f llms.txt ] && cp llms.txt _site/ || true
           [ -f 404.html ] && cp 404.html _site/ || true
-          cp -r classic v2 _site/
+          cp -r classic v2 losing-the-plot _site/
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3

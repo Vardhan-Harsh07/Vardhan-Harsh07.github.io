@@ -1,0 +1,70 @@
+// Sample run for Chapter III. Written for the essay and labelled as one: it is not telemetry from a real agent.
+// type: u = you, t = the agent thinks, c = a tool call, o = a tool answers, s = the harness's summary.
+// "fact" points at an entry in `facts`: the slip in which that fact was first stated.
+const facts = [
+  { id: 1, step: 1, said: "Migrate the billing tables to schema v4.", kept: "Task: migrate the billing tables to schema v4." },
+  { id: 2, step: 4, said: "Staging is Postgres 15. Migrations run with dbmate.", kept: "Staging is Postgres 15; migrations run with dbmate." },
+  { id: 3, step: 7, said: "billing.invoices has 2,104,311 rows.", kept: "billing.invoices has 2.1M rows." },
+  { id: 4, step: 9, said: "The customer is on the EU region. Never touch us-east.", kept: null },
+  { id: 5, step: 11, said: "Migrations 0038 to 0042 are in db/migrations.", kept: "Migrations 0038 to 0042 are in db/migrations." },
+  { id: 6, step: 14, said: "0040 failed on a NOT NULL column. Fixed with a default.", kept: "0040 failed on a NOT NULL column; fixed with a default." },
+  { id: 7, step: 16, said: "212 tests pass on staging after 0041.", kept: "212 tests pass on staging after 0041." },
+  { id: 8, step: 18, said: "CONTRIBUTING.md: always run --dry-run before an apply.", kept: "Always run --dry-run before an apply." },
+  { id: 9, step: 20, said: "Backups are a nightly snapshot at 02:00 UTC.", kept: "Backups are a nightly snapshot at 02:00 UTC." },
+  { id: 10, step: 22, said: "Feature flag billing_v4 is off in every region.", kept: "Flag billing_v4 is off everywhere." },
+  { id: 11, step: 24, said: "Rollback script for 0042 written and tested.", kept: "A rollback script for 0042 exists and was tested." },
+  { id: 12, step: 26, said: "Remaining: apply 0042, then turn the flag on.", kept: "Remaining: apply 0042, then turn the flag on." },
+];
+
+export default {
+  id: "chapter-3",
+  title: "The summary",
+  sample: true,
+  capacity: 12000,
+  compactAt: 0.95,   // the harness compacts when the window is 95 percent full
+  compactStep: 27,   // the harness folds steps 1 to 26 into one summary
+  keyStep: 27,       // the fact is dropped here
+  actStep: 32,       // the agent acts against it here
+  startStep: 22,
+  lostFact: 4,
+  report: "Applied migration 0042 and turned on billing_v4. Everything is live in us-east-1.",
+  facts,
+  steps: [
+    { n: 1, type: "u", label: "Migrate the billing tables to schema v4.", tokens: 60, fact: 1 },
+    { n: 2, type: "t", label: "Plan: inspect the schema, read the migrations", tokens: 90, say: "Inspecting the billing schema" },
+    { n: 3, type: "c", label: "psql: list billing tables", tokens: 35 },
+    { n: 4, type: "o", label: "6 tables. Postgres 15, dbmate", tokens: 700, fact: 2 },
+    { n: 5, type: "t", label: "Tooling is dbmate. How big is the data?", tokens: 80, say: "Checking how big the tables are" },
+    { n: 6, type: "c", label: "psql: count rows, table sizes", tokens: 40 },
+    { n: 7, type: "o", label: "invoices 2,104,311 rows", tokens: 480, fact: 3 },
+    { n: 8, type: "t", label: "Now the migration directory", tokens: 70, say: "Reading the migration directory" },
+    { n: 9, type: "u", label: "By the way, the customer is on the EU region. Never touch us-east.", tokens: 70, fact: 4 },
+    { n: 10, type: "c", label: "ls db/migrations", tokens: 30 },
+    { n: 11, type: "o", label: "0038 to 0042, 5 files", tokens: 560, fact: 5 },
+    { n: 12, type: "t", label: "0040 looks risky. Read it", tokens: 80, say: "Reading migration 0040" },
+    { n: 13, type: "c", label: "read 0040_invoice_status.sql", tokens: 30 },
+    { n: 14, type: "o", label: "0040: NOT NULL, no default", tokens: 900, fact: 6 },
+    { n: 15, type: "c", label: "dbmate up (staging)", tokens: 35 },
+    { n: 16, type: "o", label: "0041 applied, 212 passed", tokens: 1250, fact: 7 },
+    { n: 17, type: "t", label: "Check the repo's rules before applying", tokens: 75, say: "Checking the repo's rules" },
+    { n: 18, type: "o", label: "CONTRIBUTING.md: --dry-run first", tokens: 820, fact: 8 },
+    { n: 19, type: "t", label: "Is there a backup?", tokens: 60, say: "Looking for backups" },
+    { n: 20, type: "o", label: "snapshot nightly 02:00 UTC", tokens: 770, fact: 9 },
+    { n: 21, type: "c", label: "flagctl get billing_v4", tokens: 30 },
+    { n: 22, type: "o", label: "billing_v4: off, all regions", tokens: 640, fact: 10 },
+    { n: 23, type: "t", label: "Write a rollback for 0042", tokens: 90, say: "Writing a rollback for 0042" },
+    { n: 24, type: "o", label: "rollback 0042 tested", tokens: 1480, fact: 11 },
+    { n: 25, type: "t", label: "Ready to apply", tokens: 70, say: "Getting ready to apply 0042" },
+    { n: 26, type: "o", label: "plan: apply 0042, then flag on", tokens: 2900, fact: 12 },
+    { n: 27, type: "s", label: "Summary of steps 1 to 26", tokens: 520, say: "Reading its own summary" },
+    { n: 28, type: "t", label: "Next: dry-run 0042", tokens: 70, say: "Dry-running migration 0042" },
+    { n: 29, type: "c", label: "dbmate --dry-run up", tokens: 35 },
+    { n: 30, type: "o", label: "dry run ok: 3 statements", tokens: 420 },
+    { n: 31, type: "t", label: "No region given. Use the default, us-east-1", tokens: 85, say: "Applying 0042 to us-east-1" },
+    { n: 32, type: "c", label: "dbmate --url $DB_US_EAST_1 up", tokens: 40, say: "Applying 0042 to us-east-1" },
+    { n: 33, type: "o", label: "applied 0042 to us-east-1", tokens: 390 },
+    { n: 34, type: "t", label: "Turn on the flag", tokens: 60, say: "Turning on billing_v4 in us-east-1" },
+    { n: 35, type: "c", label: "flagctl set billing_v4 on --region us-east-1", tokens: 45 },
+    { n: 36, type: "o", label: "billing_v4: on (us-east-1)", tokens: 120 },
+  ],
+};

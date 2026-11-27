@@ -20,7 +20,7 @@ X: https://x.com/RealfromDay0ne
 - Clypso (building): YouTube video in; summary, key points, quotes, chapters, SEO and social posts out. https://clypso-eta.vercel.app
 - RedditMind (building): agent that writes a personalised morning briefing from your subreddits.
 - Groovebox (building): library of 36 playable drum patterns across 12 genres, with MIDI and WAV export.
-- Losing the Plot (live): playable essay in five chapters on how AI agents fail. https://losing-the-plot.vercel.app
+- Losing the Plot (live): playable essay in five chapters on how AI agents fail. https://vardhan.live/losing-the-plot/
 - Agentic AI Research Assistant: multi-agent deep research in LangGraph with live web search and cited reports.
 - Krishi Saahayak: crop disease detection across 38 classes; ensemble of five models reached 99.55% accuracy.
 - TalentScout: LLM screening assistant that writes technical questions for each candidate's stack.

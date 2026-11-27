@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What I’d do about it · Losing the Plot</title>
+<meta name="description" content="Five practical fixes for the five agent failures in Losing the Plot: pinned goals, retry budgets, structured summaries, scoped permissions and versioned writes, each with a snippet and its trade-off.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Losing the Plot">
+<meta property="og:title" content="What I’d do about it · Losing the Plot">
+<meta property="og:description" content="Five practical fixes for the five agent failures in Losing the Plot: pinned goals, retry budgets, structured summaries, scoped permissions and versioned writes, each with a snippet and its trade-off.">
+<meta property="og:url" content="https://vardhan.live/losing-the-plot/fixes.html">
+<meta property="og:image" content="https://vardhan.live/losing-the-plot/og/fixes.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="What I’d do about it · Losing the Plot">
+<meta name="twitter:description" content="Five practical fixes for the five agent failures in Losing the Plot: pinned goals, retry budgets, structured summaries, scoped permissions and versioned writes, each with a snippet and its trade-off.">
+<meta name="twitter:image" content="https://vardhan.live/losing-the-plot/og/fixes.jpg">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/ibm-plex-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/pages.css">
+</head>
+<body class="doc">
+<div class="page bare">
+  <main>
+    <header class="topline">
+      <a class="brand" href="index.html">Losing the Plot</a>
+      <nav aria-label="Pages"><a href="index.html">Contents</a><a href="fixes.html" aria-current="page">What I’d do about it</a><a href="runs.html">The runs</a></nav>
+    </header>
+
+    <section class="dochead">
+      <div>
+        <p class="kicker">After the five chapters</p>
+        <h1>What I’d do about it</h1>
+        <p class="sub">Five failures, five fixes. None of them is clever.</p>
+        <p class="lead">Each fix below is small, boring and testable, which is what a fix to an agent harness should be. The snippets are sketches in the shape of real configuration and code: they show the mechanism, not a library. Each one comes with what it costs.</p>
+      </div>
+    </section>
+
+    <section class="fix" id="fix-1">
+      <div class="side"><span class="n" aria-hidden="true">I</span><a href="chapter-1.html">Chapter I: the failure</a></div>
+      <div>
+        <h2>Pin the goal and say it again</h2>
+        <p class="fail">The request falls out of the window, and the agent steers by whatever is left.</p>
+        <p><span class="lab">The fix</span>Keep the task outside the part of the conversation that can be trimmed. It goes in the head of every model call, above the history, with the current plan beneath it, so no amount of tool output can push it out of view. Add a cheap check every few steps: the agent states its goal in one sentence, and the harness compares that with the pinned text. If they have drifted apart, the run pauses and re-plans instead of reporting on a different job.</p>
+        <pre><code>const pinned = { goal: task.text, constraints: task.constraints };
+
+function buildMessages(history: Msg[], budget: number): Msg[] {
+  const head = [system(PROMPT), user(`Task (pinned): ${pinned.goal}`)];
+  const tail = trimOldest(history, budget - tokens(head));
+  return [...head, ...tail];   // the goal is never in the trimmable part
+}
+
+// every 8 steps: does the stated goal still match the task?
+if (step % 8 === 0 &amp;&amp; similarity(statedGoal, pinned.goal) &lt; 0.8) pause(&quot;goal drift&quot;);</code></pre>
+        <p class="trade"><span class="lab">The trade-off</span>Pinned text costs tokens on every call, though it is the same prefix each time and caches well. The drift check adds a model call and some false alarms when a task legitimately changes. Let the user amend the pinned goal explicitly, so a changed task is a recorded event and not a slow slide.</p>
+      </div>
+    </section>
+
+    <section class="fix" id="fix-2">
+      <div class="side"><span class="n" aria-hidden="true">II</span><a href="chapter-2.html">Chapter II: the failure</a></div>
+      <div>
+        <h2>Retry budgets, backoff and a cost ceiling</h2>
+        <p class="fail">The same fix is retried until the bill, and not the code, ends the run.</p>
+        <p><span class="lab">The fix</span>A retry is a decision, so it needs a budget. Cap the attempts per error, back off exponentially with jitter, and check a run-level cost ceiling before every model call, not after. When the same error signature appears twice in a row, stop retrying blindly: change the approach, check the dependency, or hand the run to a person. A timeout that does not move with the timeout setting is evidence about something else.</p>
+        <pre><code>retries:
+  max_attempts_per_error: 3
+  backoff: { base_s: 2, factor: 2, jitter: 0.25, max_s: 60 }
+  stop_on_repeat: true          # same error signature twice: no more blind retries
+budget:
+  max_usd_per_run: 4.00
+  max_usd_per_attempt: 0.60     # context too large: compact it or stop
+  check: before_each_call
+  on_exceed: pause_and_ask</code></pre>
+        <p class="trade"><span class="lab">The trade-off</span>A ceiling will sometimes stop a run that was about to succeed. Set it per task type, make “continue with a higher limit” one action, and log the spend so the number can be tuned from evidence. Backoff slows work that really was recoverable, which is the price of not hammering a dependency that is down.</p>
+      </div>
+    </section>
+
+    <section class="fix" id="fix-3">
+      <div class="side"><span class="n" aria-hidden="true">III</span><a href="chapter-3.html">Chapter III: the failure</a></div>
+      <div>
+        <h2>Structured summaries with a pinned facts list</h2>
+        <p class="fail">A free-text summary drops a constraint the model could not know would matter.</p>
+        <p><span class="lab">The fix</span>Do not ask a summary to carry the rules. Keep a short list of pinned facts (constraints, decisions the user made, identifiers) that changes only through explicit tool calls, is never rewritten by summarisation, and is re-injected word for word. Summarise everything else into a fixed schema. After each compaction, run a check in code: every pinned fact must still be present in the new context, and a miss fails the compaction.</p>
+        <pre><code>{
+  &quot;pinned_facts&quot;: [
+    { &quot;id&quot;: &quot;f4&quot;, &quot;text&quot;: &quot;Customer is on the EU region. Never touch us-east.&quot;, &quot;source&quot;: &quot;user, step 9&quot; }
+  ],
+  &quot;summary&quot;: {
+    &quot;done&quot;: [&quot;0041 applied on staging&quot;],
+    &quot;open&quot;: [&quot;apply 0042&quot;, &quot;turn on billing_v4&quot;],
+    &quot;decisions&quot;: []
+  }
+}
+
+// after compaction
+for (const f of facts.pinned) assert(next.text.includes(f.text), `lost ${f.id}`);</code></pre>
+        <p class="trade"><span class="lab">The trade-off</span>Someone has to decide what is pinned, whether the model, the user or a rule, and a long list becomes the bulk it was meant to shrink. Cap its length, require a reason to add to it, and review it when the task ends. It also does nothing for facts nobody thought to pin.</p>
+      </div>
+    </section>
+
+    <section class="fix" id="fix-4">
+      <div class="side"><span class="n" aria-hidden="true">IV</span><a href="chapter-4.html">Chapter IV: the failure</a></div>
+      <div>
+        <h2>Scoped, expiring permissions that show what changes</h2>
+        <p class="fail">Small approvals add up to access nobody chose to grant.</p>
+        <p><span class="lab">The fix</span>Grant capabilities, not commands: scoped to one path, branch or environment, and expiring on their own. A prompt should show the effect, not the request. For a workflow run that means the diff of what this run can now reach. Track the cumulative reach across approvals, and make any grant that crosses a boundary (secrets, production) a separate, slower confirmation that cannot be clicked through in under a few seconds.</p>
+        <pre><code>grant:
+  id: g-2291
+  allow:
+    - { action: git.push, ref: &quot;refs/heads/fix/login-bug&quot; }
+  deny: [&quot;ci.secrets.*&quot;, &quot;deploy.*&quot;]
+  expires_in: 30m
+prompt:
+  show: effective_diff          # &quot;this run now reaches: deploy -&gt; production&quot;
+  boundary_crossing:
+    require_delay_s: 5
+    require_reason: true</code></pre>
+        <p class="trade"><span class="lab">The trade-off</span>More friction, and for routine work more prompts. The answer is fewer, better ones: pre-approve the routine scopes in a written policy so that only a request that crosses a boundary interrupts a person. A delay on those is annoying by design.</p>
+      </div>
+    </section>
+
+    <section class="fix" id="fix-5">
+      <div class="side"><span class="n" aria-hidden="true">V</span><a href="chapter-5.html">Chapter V: the failure</a></div>
+      <div>
+        <h2>File locks, versioned writes and a single writer</h2>
+        <p class="fail">A write based on an old read silently replaces newer work.</p>
+        <p><span class="lab">The fix</span>Make writes conditional. Every read returns a version, either a hash or a counter, and every write names the version it was based on and fails if the file has moved on. Where the work splits cleanly, give each file one owner and have everyone else send requests to it. Where it cannot, take a lease-based lock. On a conflict the agent re-reads and merges; it does not retry the same write.</p>
+        <pre><code>const { text, version } = await fs.read(&quot;src/rounding.ts&quot;);
+// ...edit...
+const res = await fs.write(&quot;src/rounding.ts&quot;, next, { ifVersion: version });
+
+if (res.status === 409) {                      // someone else wrote first
+  const theirs = await fs.read(&quot;src/rounding.ts&quot;);
+  return merge3(text, theirs.text, next);      // or hand it to the owning agent
+}</code></pre>
+        <p class="trade"><span class="lab">The trade-off</span>Conflicts become visible, which means agents sometimes stall or need merge logic. Locks can deadlock or go stale, so use leases that expire. A single writer gives up parallel speed on that file in exchange for never losing an update.</p>
+      </div>
+    </section>
+
+    <p class="docend">None of this makes an agent smarter. It makes the failures visible early, small when they happen and cheap to undo. <a href="runs.html">The runs, step by step.</a></p>
+    <footer class="colophon"><span>Type: IBM Plex Serif and Fragment Mono, both OFL. Every drawing is made in code.</span><span>Losing the Plot</span></footer>
+  </main>
+</div>
+</body>
+</html>

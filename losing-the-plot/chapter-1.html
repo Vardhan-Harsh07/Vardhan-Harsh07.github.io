@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>I. The goal falls out · Losing the Plot</title>
+<meta name="description" content="Chapter I of Losing the Plot. A sample agent run you can scrub: the context window fills, your request falls out of view, and the agent keeps working on something else.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Losing the Plot">
+<meta property="og:title" content="I. The goal falls out · Losing the Plot">
+<meta property="og:description" content="Chapter I of Losing the Plot. A sample agent run you can scrub: the context window fills, your request falls out of view, and the agent keeps working on something else.">
+<meta property="og:url" content="https://vardhan.live/losing-the-plot/chapter-1.html">
+<meta property="og:image" content="https://vardhan.live/losing-the-plot/og/chapter-1.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="I. The goal falls out · Losing the Plot">
+<meta name="twitter:description" content="Chapter I of Losing the Plot. A sample agent run you can scrub: the context window fills, your request falls out of view, and the agent keeps working on something else.">
+<meta name="twitter:image" content="https://vardhan.live/losing-the-plot/og/chapter-1.jpg">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/ibm-plex-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/chapter.css">
+<script type="module" src="js/chapters/chapter-1.js"></script>
+</head>
+<body>
+<a class="skip" href="#essay">Skip to the essay</a>
+<div class="page">
+  <aside class="ruler" aria-hidden="true">
+    <div class="numeral">I</div>
+    <div class="ticks" id="ticks"><div class="head"></div></div>
+  </aside>
+  <main>
+    <header class="topline">
+      <a class="brand" href="index.html">Losing the Plot</a>
+      <nav aria-label="Chapters">
+        <span class="off" aria-hidden="true">Previous</span>
+        <a href="index.html">Contents</a>
+        <a href="chapter-2.html">Next: II</a>
+      </nav>
+    </header>
+
+    <section class="lede">
+      <div>
+        <p class="kicker">Chapter I of V. The goal falls out. <span class="live" id="kicker">Step 30 of 60</span></p>
+        <h1>At step 41 the agent stopped working on <em>your bug.</em></h1>
+        <p class="sub">Nothing crashed. It simply no longer knew what you had asked.</p>
+      </div>
+      <p class="margin-note">This is a sample run, written for the essay and labelled as one. The window is drawn small, 10,000 tokens, so you can watch it fill.</p>
+    </section>
+
+    <section class="instrument" id="instrument" aria-label="The agent's context window, step by step">
+      <div class="static-frame">
+        <svg viewBox="0 0 1000 252" role="img" aria-label="The context window at step 41. The request slip has slid out of the frame on the left, and only later slips are in view.">
+<defs><pattern id="h" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><rect width="8" height="8" fill="var(--paper)"/><rect width="8" height="1" fill="var(--ink)"/></pattern>
+<clipPath id="fc"><rect x="200" y="0" width="788" height="252"/></clipPath></defs>
+<g opacity=".2"><rect x="110.2" y="66" width="1.2" height="118" fill="var(--accent)" stroke="var(--accent)" stroke-width="1.5"/><rect x="113.3" y="66" width="3.5" height="118" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.5"/><rect x="118.8" y="66" width="1.0" height="118" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.5"/><rect x="118.8" y="180" width="1.0" height="4" fill="var(--ink)"/><rect x="121.2" y="66" width="62.6" height="118" fill="url(#h)" stroke="var(--ink)" stroke-width="1.5"/><rect x="185.8" y="66" width="5.1" height="118" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.5"/><rect x="192.9" y="66" width="1.0" height="118" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.5"/><rect x="192.9" y="180" width="1.0" height="4" fill="var(--ink)"/><rect x="194.9" y="66" width="88.6" height="118" fill="url(#h)" stroke="var(--ink)" stroke-width="1.5"/><rect x="200.9" y="72" width="74.6" height="15" fill="var(--paper)"/><text class="t" x="205.9" y="83">7 invoice.ts, 212 lines</text><rect x="285.5" y="66" width="5.9" height="118" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.5"/><rect x="293.4" y="66" width="1.0" height="118" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.5"/><rect x="293.4" y="180" width="1.0" height="4" fill="var(--ink)"/><rect x="295.3" y="66" width="124.1" height="118" fill="url(#h)" stroke="var(--ink)" stroke-width="1.5"/><rect x="301.3" y="72" width="110.1" height="15" fill="var(--paper)"/><text class="t" x="306.3" y="83">10 date.ts, 340 lines</text><rect x="421.4" y="66" width="6.7" height="118" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.5"/><rect x="430.1" y="66" width="1.0" height="118" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.5"/><rect x="430.1" y="180" width="1.0" height="4" fill="var(--ink)"/><rect x="432.1" y="66" width="48.4" height="118" fill="url(#h)" stroke="var(--ink)" stroke-width="1.5"/><rect x="482.5" y="66" width="3.5" height="118" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.5"/><rect x="488.0" y="66" width="1.0" height="118" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.5"/><rect x="488.0" y="180" width="1.0" height="4" fill="var(--ink)"/><rect x="490.0" y="66" width="68.9" height="118" fill="url(#h)" stroke="var(--ink)" stroke-width="1.5"/><rect x="560.9" y="66" width="5.1" height="118" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.5"/><rect x="568.0" y="66" width="1.0" height="118" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.5"/><rect x="568.0" y="180" width="1.0" height="4" fill="var(--ink)"/><rect x="570.0" y="66" width="57.9" height="118" fill="url(#h)" stroke="var(--ink)" stroke-width="1.5"/><rect x="629.9" y="66" width="4.3" height="118" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.5"/><rect x="636.2" y="66" width="1.0" height="118" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.5"/><rect x="636.2" y="180" width="1.0" height="4" fill="var(--ink)"/><rect x="638.5" y="66" width="75.2" height="118" fill="url(#h)" stroke="var(--ink)" stroke-width="1.5"/><rect x="715.7" y="66" width="2.7" height="118" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.5"/><rect x="720.5" y="66" width="1.0" height="118" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.5"/><rect x="720.5" y="180" width="1.0" height="4" fill="var(--ink)"/><rect x="722.4" y="66" width="39.0" height="118" fill="url(#h)" stroke="var(--ink)" stroke-width="1.5"/><rect x="763.4" y="66" width="4.3" height="118" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.5"/><rect x="769.7" y="66" width="2.7" height="118" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.5"/><rect x="769.7" y="180" width="2.7" height="4" fill="var(--ink)"/><rect x="774.5" y="66" width="1.2" height="118" fill="url(#h)" stroke="var(--ink)" stroke-width="1.5"/><rect x="777.6" y="66" width="5.1" height="118" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.5"/><rect x="784.7" y="66" width="7.5" height="118" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.5"/><rect x="784.7" y="180" width="7.5" height="4" fill="var(--ink)"/><rect x="794.2" y="66" width="1.2" height="118" fill="url(#h)" stroke="var(--ink)" stroke-width="1.5"/><rect x="797.3" y="66" width="1.0" height="118" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.5"/><rect x="797.3" y="180" width="1.0" height="4" fill="var(--ink)"/><rect x="799.7" y="66" width="84.7" height="118" fill="url(#h)" stroke="var(--ink)" stroke-width="1.5"/><rect x="805.7" y="72" width="70.7" height="15" fill="var(--paper)"/><text class="t" x="810.7" y="83">33 4 failed, 209 passed</text><rect x="886.3" y="66" width="5.1" height="118" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.5"/><rect x="893.4" y="66" width="6.7" height="118" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.5"/><rect x="893.4" y="180" width="6.7" height="4" fill="var(--ink)"/><rect x="902.1" y="66" width="1.2" height="118" fill="url(#h)" stroke="var(--ink)" stroke-width="1.5"/><rect x="905.3" y="66" width="1.0" height="118" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.5"/><rect x="905.3" y="180" width="1.0" height="4" fill="var(--ink)"/><rect x="907.6" y="66" width="53.2" height="118" fill="url(#h)" stroke="var(--ink)" stroke-width="1.5"/><rect x="962.8" y="66" width="2.7" height="118" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.5"/><rect x="967.5" y="66" width="12.2" height="118" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.5"/><rect x="967.5" y="180" width="12.2" height="4" fill="var(--ink)"/><rect x="981.7" y="66" width="4.3" height="118" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.5"/></g>
+<g clip-path="url(#fc)"><rect x="110.2" y="66" width="1.2" height="118" fill="var(--accent)" stroke="var(--accent)" stroke-width="1.5"/><rect x="113.3" y="66" width="3.5" height="118" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.5"/><rect x="118.8" y="66" width="1.0" height="118" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.5"/><rect x="118.8" y="180" width="1.0" height="4" fill="var(--ink)"/><rect x="121.2" y="66" width="62.6" height="118" fill="url(#h)" stroke="var(--ink)" stroke-width="1.5"/><rect x="185.8" y="66" width="5.1" height="118" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.5"/><rect x="192.9" y="66" width="1.0" height="118" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.5"/><rect x="192.9" y="180" width="1.0" height="4" fill="var(--ink)"/><rect x="194.9" y="66" width="88.6" height="118" fill="url(#h)" stroke="var(--ink)" stroke-width="1.5"/><rect x="200.9" y="72" width="74.6" height="15" fill="var(--paper)"/><text class="t" x="205.9" y="83">7 invoice.ts, 212 lines</text><rect x="285.5" y="66" width="5.9" height="118" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.5"/><rect x="293.4" y="66" width="1.0" height="118" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.5"/><rect x="293.4" y="180" width="1.0" height="4" fill="var(--ink)"/><rect x="295.3" y="66" width="124.1" height="118" fill="url(#h)" stroke="var(--ink)" stroke-width="1.5"/><rect x="301.3" y="72" width="110.1" height="15" fill="var(--paper)"/><text class="t" x="306.3" y="83">10 date.ts, 340 lines</text><rect x="421.4" y="66" width="6.7" height="118" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.5"/><rect x="430.1" y="66" width="1.0" height="118" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.5"/><rect x="430.1" y="180" width="1.0" height="4" fill="var(--ink)"/><rect x="432.1" y="66" width="48.4" height="118" fill="url(#h)" stroke="var(--ink)" stroke-width="1.5"/><rect x="482.5" y="66" width="3.5" height="118" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.5"/><rect x="488.0" y="66" width="1.0" height="118" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.5"/><rect x="488.0" y="180" width="1.0" height="4" fill="var(--ink)"/><rect x="490.0" y="66" width="68.9" height="118" fill="url(#h)" stroke="var(--ink)" stroke-width="1.5"/><rect x="560.9" y="66" width="5.1" height="118" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.5"/><rect x="568.0" y="66" width="1.0" height="118" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.5"/><rect x="568.0" y="180" width="1.0" height="4" fill="var(--ink)"/><rect x="570.0" y="66" width="57.9" height="118" fill="url(#h)" stroke="var(--ink)" stroke-width="1.5"/><rect x="629.9" y="66" width="4.3" height="118" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.5"/><rect x="636.2" y="66" width="1.0" height="118" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.5"/><rect x="636.2" y="180" width="1.0" height="4" fill="var(--ink)"/><rect x="638.5" y="66" width="75.2" height="118" fill="url(#h)" stroke="var(--ink)" stroke-width="1.5"/><rect x="715.7" y="66" width="2.7" height="118" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.5"/><rect x="720.5" y="66" width="1.0" height="118" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.5"/><rect x="720.5" y="180" width="1.0" height="4" fill="var(--ink)"/><rect x="722.4" y="66" width="39.0" height="118" fill="url(#h)" stroke="var(--ink)" stroke-width="1.5"/><rect x="763.4" y="66" width="4.3" height="118" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.5"/><rect x="769.7" y="66" width="2.7" height="118" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.5"/><rect x="769.7" y="180" width="2.7" height="4" fill="var(--ink)"/><rect x="774.5" y="66" width="1.2" height="118" fill="url(#h)" stroke="var(--ink)" stroke-width="1.5"/><rect x="777.6" y="66" width="5.1" height="118" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.5"/><rect x="784.7" y="66" width="7.5" height="118" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.5"/><rect x="784.7" y="180" width="7.5" height="4" fill="var(--ink)"/><rect x="794.2" y="66" width="1.2" height="118" fill="url(#h)" stroke="var(--ink)" stroke-width="1.5"/><rect x="797.3" y="66" width="1.0" height="118" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.5"/><rect x="797.3" y="180" width="1.0" height="4" fill="var(--ink)"/><rect x="799.7" y="66" width="84.7" height="118" fill="url(#h)" stroke="var(--ink)" stroke-width="1.5"/><rect x="805.7" y="72" width="70.7" height="15" fill="var(--paper)"/><text class="t" x="810.7" y="83">33 4 failed, 209 passed</text><rect x="886.3" y="66" width="5.1" height="118" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.5"/><rect x="893.4" y="66" width="6.7" height="118" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.5"/><rect x="893.4" y="180" width="6.7" height="4" fill="var(--ink)"/><rect x="902.1" y="66" width="1.2" height="118" fill="url(#h)" stroke="var(--ink)" stroke-width="1.5"/><rect x="905.3" y="66" width="1.0" height="118" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.5"/><rect x="905.3" y="180" width="1.0" height="4" fill="var(--ink)"/><rect x="907.6" y="66" width="53.2" height="118" fill="url(#h)" stroke="var(--ink)" stroke-width="1.5"/><rect x="962.8" y="66" width="2.7" height="118" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.5"/><rect x="967.5" y="66" width="12.2" height="118" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.5"/><rect x="967.5" y="180" width="12.2" height="4" fill="var(--ink)"/><rect x="981.7" y="66" width="4.3" height="118" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.5"/></g>
+<g fill="none" stroke="var(--ink)" stroke-width="2.5"><path d="M191 74V52H213"/><path d="M997 74V52H975"/><path d="M191 176V198H213"/><path d="M997 176V198H975"/></g>
+<line x1="191" y1="82" x2="191" y2="168" stroke="var(--ink)" stroke-dasharray="3 3"/>
+<text class="acc" x="106.168" y="40" font-size="22" font-family="var(--serif)" opacity=".3">✱</text>
+<text class="lbl" x="182" y="228" text-anchor="end">Out of view.</text><text class="lbl" x="182" y="242" text-anchor="end">The agent cannot see this.</text>
+<text class="lbl" x="988" y="12" text-anchor="end">Step 41, just in. 80 tokens</text>
+<text x="988" y="30" text-anchor="end" font-family="var(--serif)" font-style="italic" font-size="15" fill="var(--ink)">The agent thinks: Next: unify date formatting everywhere</text>
+</svg>
+        <dl class="readouts">
+          <div><dt>In the window</dt><dd>10,000 of 10,000 tokens</dd><div class="meter"><b style="width:100%"></b></div></div>
+          <div><dt>Your request</dt><dd>Out of view since step 35</dd></div>
+          <div><dt>What it says it is doing</dt><dd class="goal">“Unify date formatting across the codebase.”</dd></div>
+        </dl>
+        <p class="keyhint">Step 41 of 60, shown as a still. Turn on JavaScript to play and scrub the run.</p>
+      </div>
+      <div class="live">
+        <div class="stage" id="stage">
+          <div class="strip ghost" id="ghost" aria-hidden="true"></div>
+          <div class="clip"><div class="strip" id="strip"></div></div>
+          <div class="goalmark" id="goalmark" aria-hidden="true">✱<span>your request</span></div>
+          <div class="frame" aria-hidden="true"><i></i><i></i><i></i><i></i><div class="edge"></div></div>
+          <div class="latest" id="latest"></div>
+          <div class="forgot" aria-hidden="true">Out of view.<br>The agent cannot see this.</div>
+        </div>
+        <dl class="readouts">
+          <div><dt>In the window</dt><dd id="used">0 of 10,000 tokens</dd><div class="meter"><b id="meter"></b></div></div>
+          <div><dt>Your request</dt><dd id="req">In view</dd></div>
+          <div><dt>What it says it is doing</dt><dd class="goal" id="goal">…</dd></div>
+        </dl>
+        <div class="ending" id="ending" hidden>
+          <blockquote>“Done. I refactored the date utilities across 9 files and all tests pass.”</blockquote>
+          <p>The agent’s final report, step 60. (It never mentions the invoice.)</p>
+        </div>
+        <div class="controls">
+          <button type="button" data-play aria-pressed="false">Play</button>
+          <input data-scrub id="scrub" type="range" min="1" max="60" value="30" aria-label="Step">
+          <div class="speeds" role="group" aria-label="Speed">
+            <button type="button" data-speed="0.5" aria-pressed="false">0.5×</button><button type="button" data-speed="1" aria-pressed="true">1×</button><button type="button" data-speed="5" aria-pressed="false">5×</button>
+          </div>
+        </div>
+        <p class="keyhint">Left and right arrow keys step through the run.</p>
+      </div>
+    </section>
+
+    <section class="prose" id="essay">
+      <p>You asked for one thing: <span class="g u ask" id="ask">fix the failing invoice test</span>. The agent read the <span class="g o">test output</span>, made a <span class="g t">plan</span> and opened a <span class="g c">file</span>. Each of those went into its context window, on the right. That window is the only place the job exists. The model keeps no other memory of it.</p>
+      <p>A context window is a fixed budget of tokens, which are roughly word fragments. Every message, every tool call and every tool result is appended to it, and on every step the model re-reads all of it. This one is drawn small so you can watch it fill. Real windows are tens to hundreds of times larger and fill the same way, only later. The fat hatched slips are tool output: one file read costs more than forty decisions.</p>
+      <p>When the window is full, something has to go, and the simplest rule is that the oldest slip falls off the left edge. Your request was the oldest slip. By step 35 it was gone, and from then on the agent steered by whatever was still in view: a lint report, a messy date helper, its own last plan.</p>
+      <p>Watch the right-hand readout. The agent never decides to drop your bug. Each step it restates what it is doing from what it can see, and the restatement drifts a little wider each time: fix the test, understand the helpers, clean up the date code, unify date formatting everywhere. By step 41 it is working on a goal nobody gave it, and at step 60 it reports success on that one. <button type="button" class="pause" data-pause-all>Pause everything.</button></p>
+      <p>One honest correction to the drawing. Most real harnesses do not cut the front off like this. They summarise: as the window fills, older turns are replaced by a shorter account of them, and the system prompt, and often the first message, are pinned in place. That is better, and it fails differently, because the summary is written by the model from whatever it judged important. The request is softened rather than deleted. Chapter III is about that. Truncation is the clean version of the failure, drawn so that you can see it.</p>
+      <p class="next">The window is one place a goal can go missing. <a href="chapter-2.html">Chapter II looks at another.</a></p>
+    </section>
+
+    <footer class="colophon"><span>Type: IBM Plex Serif and Fragment Mono, both OFL. Every drawing is made in code.</span><span>Chapter I of V</span></footer>
+  </main>
+</div>
+</body>
+</html>

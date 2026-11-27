@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>V. The handoff · Losing the Plot</title>
+<meta name="description" content="Chapter V of Losing the Plot. A sample run you can scrub: two agents edit one file in parallel, and the second silently writes back an old version over the first one’s fix.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Losing the Plot">
+<meta property="og:title" content="V. The handoff · Losing the Plot">
+<meta property="og:description" content="Chapter V of Losing the Plot. A sample run you can scrub: two agents edit one file in parallel, and the second silently writes back an old version over the first one’s fix.">
+<meta property="og:url" content="https://vardhan.live/losing-the-plot/chapter-5.html">
+<meta property="og:image" content="https://vardhan.live/losing-the-plot/og/chapter-5.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="V. The handoff · Losing the Plot">
+<meta name="twitter:description" content="Chapter V of Losing the Plot. A sample run you can scrub: two agents edit one file in parallel, and the second silently writes back an old version over the first one’s fix.">
+<meta name="twitter:image" content="https://vardhan.live/losing-the-plot/og/chapter-5.jpg">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/ibm-plex-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/chapter.css">
+<link rel="stylesheet" href="css/instruments.css">
+<script type="module" src="js/chapters/chapter-5.js"></script>
+</head>
+<body>
+<a class="skip" href="#essay">Skip to the essay</a>
+<div class="page">
+  <aside class="ruler" aria-hidden="true">
+    <div class="numeral">V</div>
+    <div class="ticks" id="ticks"><div class="head"></div></div>
+  </aside>
+  <main>
+    <header class="topline">
+      <a class="brand" href="index.html">Losing the Plot</a>
+      <nav aria-label="Chapters">
+        <a href="chapter-4.html">Previous: IV</a>
+        <a href="index.html">Contents</a>
+        <span class="off" aria-hidden="true">Next</span>
+      </nav>
+    </header>
+
+    <section class="lede">
+      <div>
+        <p class="kicker">Chapter V of V. The handoff. <span class="live" id="kicker">Step 6 of 13</span></p>
+        <h1>Two agents finished. <em>One of them undid the other.</em></h1>
+        <p class="sub">Neither write failed, and nothing was reported.</p>
+      </div>
+      <p class="margin-note">This is a sample run, written for the essay and labelled as one. The file is small so you can read every line.</p>
+    </section>
+
+    <section class="instrument" id="instrument" aria-label="Two agent lanes meeting at a shared, line-numbered file whose contents change as the run is scrubbed">
+      <div class="static-frame">
+<!--snap-->
+<div class="snap"> <div class="lanes"> <div class="lane a"><div class="who">Agent A<small>fixes the rounding</small></div><i class="m r" style="left:3.85%" title="Step 1. Reads rounding.ts (v1)"></i><span class="tx" style="left:3.85%">read</span><i class="m o" style="left:19.23%" title="Step 3. roundCents(1.005) gives 1. Use Decimal"></i><span class="tx" style="left:19.23%">think</span><i class="m o" style="left:34.62%" title="Step 5. Edits line 5 in its own copy"></i><span class="tx" style="left:34.62%">edit</span><i class="m w" style="left:50.00%" title="Step 7. Writes rounding.ts (now v2)"></i><span class="tx" style="left:50.00%">write</span><i class="m o" style="left:57.69%" title="Step 8. Tests: 14 passed"></i><span class="tx" style="left:57.69%">test</span><i class="m o" style="left:65.38%" title="Step 9. Reports: rounding fixed"></i><span class="tx" style="left:65.38%">report</span></div> <div class="file"> <div class="fh">src/rounding.ts, the one file both agents edit</div> <div class="code" role="img" aria-label="The shared file, line by line"><div class="ln"><span class="no">1</span><span class="txt">import { Decimal } from "./decimal";</span></div><div class="ln"><span class="no">2</span><span class="txt"> </span></div><div class="ln"><span class="no">3</span><span class="txt">export function roundCents(x: number) {</span></div><div class="ln"><span class="no">4</span><span class="txt"> // two places</span></div><div class="ln rev chg"><span class="no">5</span><span class="txt"> return Math.round(x * 100) / 100;</span></div><div class="lostrow"><span></span><span>A wrote <s>return Decimal.round(x, 2).toNumber(); // half up</s></span></div><div class="ln"><span class="no">6</span><span class="txt">}</span></div><div class="ln"><span class="no">7</span><span class="txt"> </span></div><div class="ln"><span class="no">8</span><span class="txt">export function formatTotal(n: number) {</span></div><div class="ln chg"><span class="no">9</span><span class="txt"> return "$" + n.toFixed(2);</span></div><div class="ln"><span class="no">10</span><span class="txt">}</span></div><div class="ln"><span class="no">11</span><span class="txt"> </span></div><div class="ln"><span class="no">12</span><span class="txt">export const CURRENCY = "USD";</span></div></div> <div class="vers"><div class=""><b>v1</b>the start</div><div class=""><b>v2</b>A, step 7</div><div class="on"><b>v3</b>B, step 11. Built from its copy of v1</div></div> </div> <div class="lane b"><div class="who">Agent B<small>fixes the total format</small></div><i class="m r" style="left:11.54%" title="Step 2. Reads rounding.ts (v1)"></i><span class="tx" style="left:11.54%">read</span><i class="m o" style="left:26.92%" title="Step 4. Totals show $1.5. Needs two decimals"></i><span class="tx" style="left:26.92%">think</span><i class="m o" style="left:42.31%" title="Step 6. Edits line 9 in its own copy"></i><span class="tx" style="left:42.31%">edit</span><i class="m o" style="left:73.08%" title="Step 10. Tests: 9 passed, on its own copy"></i><span class="tx" style="left:73.08%">test</span><i class="m w cur key" style="left:80.77%" title="Step 11. Writes rounding.ts (now v3), from its copy of v1"></i><span class="tx" style="left:80.77%">write</span><i class="wire" style="left:80.77%"></i></div> <p class="cap5">Step 11. Agent B<b>Writes rounding.ts (now v3), from its copy of v1</b></p> </div> <dl class="readouts"> <div><dt>The version each agent believes</dt><dd data-v="A: v2. B: v2"><span class="flip">A: v2. B: v2</span></dd><div class="rs" data-v="Each thinks it left the file at v2"><span class="flip">Each thinks it left the file at v2</span></div></div> <div><dt>The version on disk</dt><dd data-v="v3"><span class="flip">v3</span></dd><div class="rs" data-v="Last written by B, step 11"><span class="flip">Last written by B, step 11</span></div></div> <div><dt>Lines lost</dt><dd data-v="1 of A’s lines"><span class="flip">1 of A’s lines</span></dd><div class="rs" data-v="Line 5 is the bug again"><span class="flip">Line 5 is the bug again</span></div></div> </dl> </div>
+<!--/snap-->
+        <p class="keyhint">Step 11 of 13, shown as a still. Turn on JavaScript to play and scrub the run.</p>
+      </div>
+      <div class="live">
+        <div class="snap">
+          <div class="lanes">
+            <div class="lane a" id="laneA"></div>
+            <div class="file">
+              <div class="fh">src/rounding.ts, the one file both agents edit</div>
+              <div class="code" id="code" role="img" aria-label="The shared file, line by line"></div>
+              <div class="vers" id="vers"></div>
+            </div>
+            <div class="lane b" id="laneB"></div>
+            <p class="cap5" id="cap5"></p>
+          </div>
+          <dl class="readouts">
+          <div><dt>The version each agent believes</dt><dd id="r1">…</dd><div class="rs" id="r1s"></div></div>
+          <div><dt>The version on disk</dt><dd id="r2">…</dd><div class="rs" id="r2s"></div></div>
+          <div><dt>Lines lost</dt><dd id="r3">…</dd><div class="rs" id="r3s"></div></div>
+        </dl>
+        </div>
+        <div class="ending" id="ending" hidden>
+          <blockquote>“A: Done, rounding fixed, 14 tests pass. B: Done, formatTotal fixed.”</blockquote>
+          <p>The agents’ final reports, steps 9 and 12. Both are true when they are written, and neither is true of the file.</p>
+        </div>
+        <div class="controls">
+          <button type="button" data-play aria-pressed="false">Play</button>
+          <input data-scrub id="scrub" type="range" min="1" max="10" value="1" aria-label="Step">
+          <div class="speeds" role="group" aria-label="Speed">
+            <button type="button" data-speed="0.5" aria-pressed="false">0.5×</button><button type="button" data-speed="1" aria-pressed="true">1×</button><button type="button" data-speed="5" aria-pressed="false">5×</button>
+          </div>
+        </div>
+        <p class="keyhint">Left and right arrow keys step through the run.</p>
+      </div>
+    </section>
+
+    <section class="prose" id="essay">
+      <p>This is the quietest failure in the set, because nobody forgets anything and nobody is wrong. Agent A and agent B work in parallel lanes and share one file, drawn in the middle. A <span class="g rd">read</span> is a hollow circle on its lane, and a <span class="g wr">write</span> is a filled square.</p>
+      <p>Both agents read rounding.ts at version 1, in steps 1 and 2. A finds that roundCents(1.005) returns 1, because 1.005 cannot be stored exactly in binary floating point and the multiply lands just under it. B finds that totals print with one decimal. Each edits its own copy, which is the only place its work exists until it writes.</p>
+      <p>At step 7 A writes the file back: version 2, line 5 fixed, tests pass, reported done. At step 11 B writes the file back too. But B’s copy was made at step 2, from version 1, and a write replaces the whole file. B’s version 3 is version 1 plus B’s change, so <span class="g k">A’s fixed line reverts</span> to the bug. That is the orange line.</p>
+      <p>Nothing raised an error. Both writes succeeded, both sets of tests passed against their own copy, and both agents reported success. Read the first readout: each agent believes it left the file at version 2, and the file is at version 3 with one of A’s lines gone. This is the lost update, as old as two people editing one wiki page. What is new is that neither party will ever re-read the page to find out. The nightly test catches it hours later, when nobody remembers why. <button type="button" class="pause" data-pause-all>Pause everything.</button></p>
+      <p>The prevention is old and unglamorous. A lock around the file prevents it. So does a compare-and-swap write, which says “write only if the file is still version 1” and fails loudly otherwise. So does having a single agent own the file and everyone else send it requests. The failure comes from telling parallel agents to cooperate through a shared directory and nothing else.</p>
+      <p class="next">That is the fifth failure. <a href="fixes.html">What I’d do about each of them</a>, or <a href="runs.html">read the five runs step by step.</a></p>
+    </section>
+
+    <footer class="colophon"><span>Type: IBM Plex Serif and Fragment Mono, both OFL. Every drawing is made in code.</span><span>Chapter V of V</span></footer>
+  </main>
+</div>
+</body>
+</html>

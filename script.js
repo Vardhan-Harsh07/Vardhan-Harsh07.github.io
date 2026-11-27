@@ -2043,7 +2043,7 @@ const FILES = {
   'clypso.md': 'Clypso (building)\nYouTube video in, summary, key points, quotes, chapters, SEO and social posts out. The website is up; the product is still being built.\nhttps://clypso-eta.vercel.app',
   'treadle.md': 'Treadle (2026, UI concept)\nA product page for a foot pedal that runs AI agents while your foot is down. Concept. No pedal exists.\nhttps://treadle-pedal.vercel.app',
   'groovebox.md': 'Groovebox (building)\nA library of drum patterns you can play, change and export as MIDI or WAV. 36 patterns, 12 genres.',
-  'losing-the-plot.md': 'Losing the Plot (2026, live)\nA playable essay in five chapters on how AI agents fail.\nhttps://losing-the-plot.vercel.app',
+  'losing-the-plot.md': 'Losing the Plot (2026, live)\nA playable essay in five chapters on how AI agents fail.\nhttps://vardhan.live/losing-the-plot/',
   'about.md': 'Harsh Vardhan Singh Chauhan\nPeople call him Harsh. Friends call him Vardhan.\nForward Deployed Engineer at InboxKit. Builds AI agents and gets them working for real customers.\nHaryana, India.',
   'now.md': NOW,
   'inboxkit.md': 'Forward Deployed Engineer, InboxKit (Apr 2026 to now, remote, Dubai)\n- The engineer enterprise customers work with when something breaks\n- Runs onboarding, implementation and the procedures behind them\n- Turns customer requirements into fixes and features',

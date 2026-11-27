@@ -1,0 +1,51 @@
+/* Fixes and run viewer: plain, editorial, no ruler */
+.doc main{max-width:1180px;margin:0 auto;padding:28px 48px 40px}
+.doc .topline{border-bottom:1px solid var(--ink);padding-bottom:10px}
+.doc .topline nav [aria-current]{border-bottom:1px solid}
+.dochead{margin-top:clamp(36px,8vh,80px);display:grid;grid-template-columns:minmax(0,760px) 1fr;gap:48px;align-items:end}
+.dochead p.lead{font:19px/1.55 var(--serif);max-width:640px;margin:26px 0 0}
+.fix{display:grid;grid-template-columns:200px minmax(0,1fr);gap:0 48px;border-top:1px solid var(--ink);margin-top:64px;padding-top:22px}
+.fix .side .n{font:italic 500 44px/1 var(--serif);display:block}
+.fix .side a{font:12px/1.5 var(--mono);display:block;margin-top:10px}
+.fix h2{font:500 clamp(26px,2.6vw,36px)/1.15 var(--serif);letter-spacing:-.015em;margin:0 0 18px}
+.fix .fail{font:italic 400 21px/1.4 var(--serif);margin:0 0 20px;max-width:34em}
+.fix p{font-size:18px;line-height:1.6;margin:0 0 1em;max-width:36em}
+.fix .lab{font:11px var(--mono);color:var(--ink-2);display:block;margin-bottom:4px}
+.fix pre{margin:22px 0;padding:14px 18px;border-left:2px solid var(--ink);background:rgba(31,28,25,.05);overflow-x:auto;font:13px/1.6 var(--mono);max-width:46em;tab-size:2}
+.fix pre code{font:inherit}
+.fix pre .c{color:var(--ink-2)}
+.fix .trade{margin-top:8px}
+.docend{margin-top:72px;border-top:1px solid var(--ink);padding-top:16px;font:italic 19px/1.5 var(--serif);max-width:36em}
+.doc .colophon{margin-top:56px}
+
+.tabs{display:flex;flex-wrap:wrap;gap:0;margin:40px 0 0;font:12px var(--mono)}
+.tabs a{padding:8px 14px;border:1.5px solid var(--ink);margin-right:-1.5px;text-decoration:none;min-height:36px;display:inline-flex;align-items:center}
+.tabs a[aria-current="true"]{background:var(--ink);color:var(--paper)}
+.run{margin-top:28px}
+.run h2{font:500 26px/1.2 var(--serif);margin:0}
+.run .sub2{font:13px/1.5 var(--mono);color:var(--ink-2);margin:6px 0 14px;max-width:70ch}
+.tw{overflow-x:auto;border-top:1px solid var(--ink)}
+.tw table{border-collapse:collapse;width:100%;min-width:560px;font:13px/1.4 var(--mono)}
+.tw th{font-weight:400;text-align:left;color:var(--ink-2);padding:10px 14px 8px 0;border-bottom:1px solid var(--ink);white-space:nowrap}
+.tw td{padding:7px 14px 7px 0;border-bottom:1px solid rgba(31,28,25,.18);vertical-align:top}
+.tw td.r,.tw th.r{text-align:right;font-variant-numeric:tabular-nums}
+.tw td.lab2{font:14px/1.4 var(--serif)}
+.tw td.st a{font:500 14px var(--mono)}
+.tw tr.key td.st a,.tw tr.key td.st{color:var(--accent)}
+.tw tr.key td.lab2::after{content:"  key moment";font:11px var(--mono);color:var(--accent)}
+.tw tr:hover td{background:rgba(31,28,25,.05)}
+.js .run{display:none}
+.js .run.on{display:block}
+.run-note{margin-top:28px;font:12px/1.5 var(--mono);color:var(--ink-2);max-width:70ch}
+@media (max-width:820px){
+  .doc main{padding:20px 16px 40px}
+  .dochead{grid-template-columns:1fr;gap:18px}
+  .fix{grid-template-columns:1fr;gap:12px;margin-top:48px}
+  .fix .side{display:flex;align-items:baseline;gap:16px}
+  .fix .side a{margin:0}
+  .fix .side .n{font-size:34px}
+  .fix p{font-size:17px}
+  .fix pre{font-size:12px}
+}
+.fix>div{min-width:0}
+.fix pre{max-width:64em}

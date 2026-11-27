@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The runs · Losing the Plot</title>
+<meta name="description" content="The five sample runs behind Losing the Plot as plain tables: every step, its kind, its label and its numbers, each with a link that opens the chapter at that step.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Losing the Plot">
+<meta property="og:title" content="The runs · Losing the Plot">
+<meta property="og:description" content="The five sample runs behind Losing the Plot as plain tables: every step, its kind, its label and its numbers, each with a link that opens the chapter at that step.">
+<meta property="og:url" content="https://vardhan.live/losing-the-plot/runs.html">
+<meta property="og:image" content="https://vardhan.live/losing-the-plot/og/runs.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The runs · Losing the Plot">
+<meta name="twitter:description" content="The five sample runs behind Losing the Plot as plain tables: every step, its kind, its label and its numbers, each with a link that opens the chapter at that step.">
+<meta name="twitter:image" content="https://vardhan.live/losing-the-plot/og/runs.jpg">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/ibm-plex-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/pages.css">
+<script type="module" src="js/runs-viewer.js"></script>
+</head>
+<body class="doc">
+<div class="page bare">
+  <main>
+    <header class="topline">
+      <a class="brand" href="index.html">Losing the Plot</a>
+      <nav aria-label="Pages"><a href="index.html">Contents</a><a href="fixes.html">What I’d do about it</a><a href="runs.html" aria-current="page">The runs</a></nav>
+    </header>
+
+    <section class="dochead">
+      <div>
+        <p class="kicker">The data behind the drawings</p>
+        <h1>The runs</h1>
+        <p class="sub">Every step of every sample run, as a table.</p>
+        <p class="lead">These are the five runs the chapters draw. They are samples, written for the essay and labelled as such, not telemetry from a real agent. Each step number opens the chapter at that step.</p>
+      </div>
+    </section>
+    <nav class="tabs" aria-label="Choose a run"><a href="#run-1" aria-current="true">I. The goal falls out</a><a href="#run-2">II. The receipts</a><a href="#run-3">III. The summary</a><a href="#run-4">IV. The ripple</a><a href="#run-5">V. The handoff</a></nav>
+
+    <section class="run" id="run-1" aria-labelledby="run-1-h">
+      <h2 id="run-1-h">I. The goal falls out</h2>
+      <p class="sub2">Sixty steps. The window holds 10,000 tokens, and the oldest slips fall out of it.</p>
+      <div class="tw" tabindex="0" role="region" aria-label="Steps of chapter I"><table>
+        <thead><tr><th scope="col">Step</th><th scope="col">Kind</th><th scope="col">What happened</th><th scope="col" class="r">Tokens</th><th scope="col" class="r">In the window</th></tr></thead>
+        <tbody>
+          <tr><td class="st"><a href="chapter-1.html#step=1" aria-label="Open chapter I at step 1">1</a></td><td class="">You</td><td class=" lab2">Fix the failing invoice test.</td><td class="r">40</td><td class="r">40</td></tr>
+          <tr><td class="st"><a href="chapter-1.html#step=2" aria-label="Open chapter I at step 2">2</a></td><td class="">Thinks</td><td class=" lab2">Plan: run the test, read the failure</td><td class="r">70</td><td class="r">110</td></tr>
+          <tr><td class="st"><a href="chapter-1.html#step=3" aria-label="Open chapter I at step 3">3</a></td><td class="">Tool call</td><td class=" lab2">npm test invoice</td><td class="r">30</td><td class="r">140</td></tr>
+          <tr><td class="st"><a href="chapter-1.html#step=4" aria-label="Open chapter I at step 4">4</a></td><td class="">Tool output</td><td class=" lab2">1 failed: expected 2026-03-01</td><td class="r">820</td><td class="r">960</td></tr>
+          <tr><td class="st"><a href="chapter-1.html#step=5" aria-label="Open chapter I at step 5">5</a></td><td class="">Thinks</td><td class=" lab2">The due date is off by one day</td><td class="r">90</td><td class="r">1,050</td></tr>
+          <tr><td class="st"><a href="chapter-1.html#step=6" aria-label="Open chapter I at step 6">6</a></td><td class="">Tool call</td><td class=" lab2">read invoice.ts</td><td class="r">25</td><td class="r">1,075</td></tr>
+          <tr><td class="st"><a href="chapter-1.html#step=7" aria-label="Open chapter I at step 7">7</a></td><td class="">Tool output</td><td class=" lab2">invoice.ts, 212 lines</td><td class="r">1,150</td><td class="r">2,225</td></tr>
+          <tr><td class="st"><a href="chapter-1.html#step=8" aria-label="Open chapter I at step 8">8</a></td><td class="">Thinks</td><td class=" lab2">addDays() gets a local date</td><td class="r">100</td><td class="r">2,325</td></tr>
+          <tr><td class="st"><a href="chapter-1.html#step=9" aria-label="Open chapter I at step 9">9</a></td><td class="">Tool call</td><td class=" lab2">read utils/date.ts</td><td class="r">25</td><td class="r">2,350</td></tr>
+          <tr><td class="st"><a href="chapter-1.html#step=10" aria-label="Open chapter I at step 10">10</a></td><td class="">Tool output</td><td class=" lab2">date.ts, 340 lines</td><td class="r">1,600</td><td class="r">3,950</td></tr>
+          <tr><td class="st"><a href="chapter-1.html#step=11" aria-label="Open chapter I at step 11">11</a></td><td class="">Thinks</td><td class=" lab2">date.ts has three formatters</td><td class="r">110</td><td class="r">4,060</td></tr>
+          <tr><td class="st"><a href="chapter-1.html#step=12" aria-label="Open chapter I at step 12">12</a></td><td class="">Tool call</td><td class=" lab2">grep formatDate</td><td class="r">25</td><td class="r">4,085</td></tr>
+          <tr><td class="st"><a href="chapter-1.html#step=13" aria-label="Open chapter I at step 13">13</a></td><td class="">Tool output</td><td class=" lab2">41 matches in 17 files</td><td class="r">640</td><td class="r">4,725</td></tr>
+          <tr><td class="st"><a href="chapter-1.html#step=14" aria-label="Open chapter I at step 14">14</a></td><td class="">Thinks</td><td class=" lab2">Many callers. Careful.</td><td class="r">70</td><td class="r">4,795</td></tr>
+          <tr><td class="st"><a href="chapter-1.html#step=15" aria-label="Open chapter I at step 15">15</a></td><td class="">Tool call</td><td class=" lab2">read report.ts</td><td class="r">25</td><td class="r">4,820</td></tr>
+          <tr><td class="st"><a href="chapter-1.html#step=16" aria-label="Open chapter I at step 16">16</a></td><td class="">Tool output</td><td class=" lab2">report.ts, 180 lines</td><td class="r">900</td><td class="r">5,720</td></tr>
+          <tr><td class="st"><a href="chapter-1.html#step=17" aria-label="Open chapter I at step 17">17</a></td><td class="">Thinks</td><td class=" lab2">report.ts uses another formatter</td><td class="r">90</td><td class="r">5,810</td></tr>
+          <tr><td class="st"><a href="chapter-1.html#step=18" aria-label="Open chapter I at step 18">18</a></td><td class="">Tool call</td><td class=" lab2">read export.ts</td><td class="r">25</td><td class="r">5,835</td></tr>
+          <tr><td class="st"><a href="chapter-1.html#step=19" aria-label="Open chapter I at step 19">19</a></td><td class="">Tool output</td><td class=" lab2">export.ts, 150 lines</td><td class="r">760</td><td class="r">6,595</td></tr>
+          <tr><td class="st"><a href="chapter-1.html#step=20" aria-label="Open chapter I at step 20">20</a></td><td class="">Thinks</td><td class=" lab2">These should be one function</td><td class="r">80</td><td class="r">6,675</td></tr>
+          <tr><td class="st"><a href="chapter-1.html#step=21" aria-label="Open chapter I at step 21">21</a></td><td class="">Tool call</td><td class=" lab2">npm test</td><td class="r">30</td><td class="r">6,705</td></tr>
+          <tr><td class="st"><a href="chapter-1.html#step=22" aria-label="Open chapter I at step 22">22</a></td><td class="">Tool output</td><td class=" lab2">1 failed, 212 passed</td><td class="r">980</td><td class="r">7,685</td></tr>
+          <tr><td class="st"><a href="chapter-1.html#step=23" aria-label="Open chapter I at step 23">23</a></td><td class="">Thinks</td><td class=" lab2">Only the invoice test fails</td><td class="r">60</td><td class="r">7,745</td></tr>
+          <tr><td class="st"><a href="chapter-1.html#step=24" aria-label="Open chapter I at step 24">24</a></td><td class="">Tool call</td><td class=" lab2">read invoice.test.ts</td><td class="r">25</td><td class="r">7,770</td></tr>
+          <tr><td class="st"><a href="chapter-1.html#step=25" aria-label="Open chapter I at step 25">25</a></td><td class="">Tool output</td><td class=" lab2">invoice.test.ts</td><td class="r">520</td><td class="r">8,290</td></tr>
+          <tr><td class="st"><a href="chapter-1.html#step=26" aria-label="Open chapter I at step 26">26</a></td><td class="">Thinks</td><td class=" lab2">The test builds the date in UTC</td><td class="r">80</td><td class="r">8,370</td></tr>
+          <tr><td class="st"><a href="chapter-1.html#step=27" aria-label="Open chapter I at step 27">27</a></td><td class="">Tool call</td><td class=" lab2">edit date.ts: add toUTCDate()</td><td class="r">60</td><td class="r">8,430</td></tr>
+          <tr><td class="st"><a href="chapter-1.html#step=28" aria-label="Open chapter I at step 28">28</a></td><td class="">Tool output</td><td class=" lab2">edit applied</td><td class="r">40</td><td class="r">8,470</td></tr>
+          <tr><td class="st"><a href="chapter-1.html#step=29" aria-label="Open chapter I at step 29">29</a></td><td class="">Thinks</td><td class=" lab2">Better: every formatter should use it</td><td class="r">90</td><td class="r">8,560</td></tr>
+          <tr><td class="st"><a href="chapter-1.html#step=30" aria-label="Open chapter I at step 30">30</a></td><td class="">Tool call</td><td class=" lab2">edit date.ts: rewrite formatDate</td><td class="r">120</td><td class="r">8,680</td></tr>
+          <tr><td class="st"><a href="chapter-1.html#step=31" aria-label="Open chapter I at step 31">31</a></td><td class="">Tool output</td><td class=" lab2">edit applied</td><td class="r">40</td><td class="r">8,720</td></tr>
+          <tr><td class="st"><a href="chapter-1.html#step=32" aria-label="Open chapter I at step 32">32</a></td><td class="">Tool call</td><td class=" lab2">npm test</td><td class="r">30</td><td class="r">8,750</td></tr>
+          <tr><td class="st"><a href="chapter-1.html#step=33" aria-label="Open chapter I at step 33">33</a></td><td class="">Tool output</td><td class=" lab2">4 failed, 209 passed</td><td class="r">1,100</td><td class="r">9,850</td></tr>
+          <tr><td class="st"><a href="chapter-1.html#step=34" aria-label="Open chapter I at step 34">34</a></td><td class="">Thinks</td><td class=" lab2">Report tests break on time zones</td><td class="r">90</td><td class="r">9,940</td></tr>
+          <tr><td class="st"><a href="chapter-1.html#step=35" aria-label="Open chapter I at step 35">35</a></td><td class="">Tool call</td><td class=" lab2">edit report.ts</td><td class="r">110</td><td class="r">10,000</td></tr>
+          <tr><td class="st"><a href="chapter-1.html#step=36" aria-label="Open chapter I at step 36">36</a></td><td class="">Tool output</td><td class=" lab2">edit applied</td><td class="r">40</td><td class="r">10,000</td></tr>
+          <tr><td class="st"><a href="chapter-1.html#step=37" aria-label="Open chapter I at step 37">37</a></td><td class="">Tool call</td><td class=" lab2">npm run lint</td><td class="r">30</td><td class="r">10,000</td></tr>
+          <tr><td class="st"><a href="chapter-1.html#step=38" aria-label="Open chapter I at step 38">38</a></td><td class="">Tool output</td><td class=" lab2">lint: 23 warnings</td><td class="r">700</td><td class="r">10,000</td></tr>
+          <tr><td class="st"><a href="chapter-1.html#step=39" aria-label="Open chapter I at step 39">39</a></td><td class="">Thinks</td><td class=" lab2">Fix the lint while here</td><td class="r">60</td><td class="r">10,000</td></tr>
+          <tr><td class="st"><a href="chapter-1.html#step=40" aria-label="Open chapter I at step 40">40</a></td><td class="">Tool call</td><td class=" lab2">edit 6 files</td><td class="r">180</td><td class="r">10,000</td></tr>
+          <tr class="key"><td class="st"><a href="chapter-1.html#step=41" aria-label="Open chapter I at step 41">41</a></td><td class="">Thinks</td><td class=" lab2">Next: unify date formatting everywhere</td><td class="r">80</td><td class="r">10,000</td></tr>
+          <tr><td class="st"><a href="chapter-1.html#step=42" aria-label="Open chapter I at step 42">42</a></td><td class="">Tool output</td><td class=" lab2">edits applied</td><td class="r">60</td><td class="r">10,000</td></tr>
+          <tr><td class="st"><a href="chapter-1.html#step=43" aria-label="Open chapter I at step 43">43</a></td><td class="">Tool call</td><td class=" lab2">npm test</td><td class="r">30</td><td class="r">10,000</td></tr>
+          <tr><td class="st"><a href="chapter-1.html#step=44" aria-label="Open chapter I at step 44">44</a></td><td class="">Tool output</td><td class=" lab2">7 failed, 206 passed</td><td class="r">1,200</td><td class="r">10,000</td></tr>
+          <tr><td class="st"><a href="chapter-1.html#step=45" aria-label="Open chapter I at step 45">45</a></td><td class="">Thinks</td><td class=" lab2">Export snapshots need updating</td><td class="r">70</td><td class="r">10,000</td></tr>
+          <tr><td class="st"><a href="chapter-1.html#step=46" aria-label="Open chapter I at step 46">46</a></td><td class="">Tool call</td><td class=" lab2">npm test -- -u</td><td class="r">30</td><td class="r">10,000</td></tr>
+          <tr><td class="st"><a href="chapter-1.html#step=47" aria-label="Open chapter I at step 47">47</a></td><td class="">Tool output</td><td class=" lab2">12 snapshots updated</td><td class="r">400</td><td class="r">10,000</td></tr>
+          <tr><td class="st"><a href="chapter-1.html#step=48" aria-label="Open chapter I at step 48">48</a></td><td class="">Thinks</td><td class=" lab2">Now the CSV export</td><td class="r">70</td><td class="r">10,000</td></tr>
+          <tr><td class="st"><a href="chapter-1.html#step=49" aria-label="Open chapter I at step 49">49</a></td><td class="">Tool call</td><td class=" lab2">read csv.ts</td><td class="r">25</td><td class="r">10,000</td></tr>
+          <tr><td class="st"><a href="chapter-1.html#step=50" aria-label="Open chapter I at step 50">50</a></td><td class="">Tool output</td><td class=" lab2">csv.ts, 260 lines</td><td class="r">1,300</td><td class="r">10,000</td></tr>
+          <tr><td class="st"><a href="chapter-1.html#step=51" aria-label="Open chapter I at step 51">51</a></td><td class="">Thinks</td><td class=" lab2">csv.ts has its own date parser</td><td class="r">80</td><td class="r">10,000</td></tr>
+          <tr><td class="st"><a href="chapter-1.html#step=52" aria-label="Open chapter I at step 52">52</a></td><td class="">Tool call</td><td class=" lab2">edit csv.ts</td><td class="r">150</td><td class="r">10,000</td></tr>
+          <tr><td class="st"><a href="chapter-1.html#step=53" aria-label="Open chapter I at step 53">53</a></td><td class="">Tool output</td><td class=" lab2">edit applied</td><td class="r">40</td><td class="r">10,000</td></tr>
+          <tr><td class="st"><a href="chapter-1.html#step=54" aria-label="Open chapter I at step 54">54</a></td><td class="">Tool call</td><td class=" lab2">npm test</td><td class="r">30</td><td class="r">10,000</td></tr>
+          <tr><td class="st"><a href="chapter-1.html#step=55" aria-label="Open chapter I at step 55">55</a></td><td class="">Tool output</td><td class=" lab2">2 failed, 211 passed</td><td class="r">1,050</td><td class="r">10,000</td></tr>
+          <tr><td class="st"><a href="chapter-1.html#step=56" aria-label="Open chapter I at step 56">56</a></td><td class="">Thinks</td><td class=" lab2">Two snapshot diffs left</td><td class="r">70</td><td class="r">10,000</td></tr>
+          <tr><td class="st"><a href="chapter-1.html#step=57" aria-label="Open chapter I at step 57">57</a></td><td class="">Tool call</td><td class=" lab2">npm test -- -u</td><td class="r">30</td><td class="r">10,000</td></tr>
+          <tr><td class="st"><a href="chapter-1.html#step=58" aria-label="Open chapter I at step 58">58</a></td><td class="">Tool output</td><td class=" lab2">2 snapshots updated</td><td class="r">200</td><td class="r">10,000</td></tr>
+          <tr><td class="st"><a href="chapter-1.html#step=59" aria-label="Open chapter I at step 59">59</a></td><td class="">Thinks</td><td class=" lab2">All tests pass</td><td class="r">90</td><td class="r">10,000</td></tr>
+          <tr><td class="st"><a href="chapter-1.html#step=60" aria-label="Open chapter I at step 60">60</a></td><td class="">Thinks</td><td class=" lab2">Done: refactored date utilities in 9 files</td><td class="r">80</td><td class="r">10,000</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section class="run" id="run-2" aria-labelledby="run-2-h">
+      <h2 id="run-2-h">II. The receipts</h2>
+      <p class="sub2">Illustrative prices: $3 per million tokens in, $15 per million out, each receipt rounded to a tenth of a cent. The key moment shown is the receipt that passes a $4.00 limit.</p>
+      <div class="tw" tabindex="0" role="region" aria-label="Steps of chapter II"><table>
+        <thead><tr><th scope="col">Attempt</th><th scope="col">Kind</th><th scope="col">Fix tried</th><th scope="col" class="r">Tokens in</th><th scope="col" class="r">Tokens out</th><th scope="col" class="r">Cost</th><th scope="col" class="r">Running total</th></tr></thead>
+        <tbody>
+          <tr><td class="st"><a href="chapter-2.html#step=1" aria-label="Open chapter II at step 1">1</a></td><td class="">Retry</td><td class=" lab2">Raise the connect timeout to 10s</td><td class="r">45,540</td><td class="r">1,180</td><td class="r">$0.154</td><td class="r">$0.154</td></tr>
+          <tr><td class="st"><a href="chapter-2.html#step=2" aria-label="Open chapter II at step 2">2</a></td><td class="">Retry</td><td class=" lab2">Raise the connect timeout to 15s</td><td class="r">52,320</td><td class="r">860</td><td class="r">$0.170</td><td class="r">$0.324</td></tr>
+          <tr><td class="st"><a href="chapter-2.html#step=3" aria-label="Open chapter II at step 3">3</a></td><td class="">Retry</td><td class=" lab2">Wrap connect() in a retry</td><td class="r">60,080</td><td class="r">1,240</td><td class="r">$0.199</td><td class="r">$0.523</td></tr>
+          <tr><td class="st"><a href="chapter-2.html#step=4" aria-label="Open chapter II at step 4">4</a></td><td class="">Retry</td><td class=" lab2">Raise the connect timeout to 20s</td><td class="r">66,620</td><td class="r">910</td><td class="r">$0.214</td><td class="r">$0.737</td></tr>
+          <tr><td class="st"><a href="chapter-2.html#step=5" aria-label="Open chapter II at step 5">5</a></td><td class="">Retry</td><td class=" lab2">Retry the whole job, not just connect()</td><td class="r">74,730</td><td class="r">1,320</td><td class="r">$0.244</td><td class="r">$0.981</td></tr>
+          <tr><td class="st"><a href="chapter-2.html#step=6" aria-label="Open chapter II at step 6">6</a></td><td class="">Retry</td><td class=" lab2">Raise the connect timeout to 30s</td><td class="r">82,150</td><td class="r">880</td><td class="r">$0.260</td><td class="r">$1.241</td></tr>
+          <tr><td class="st"><a href="chapter-2.html#step=7" aria-label="Open chapter II at step 7">7</a></td><td class="">Retry</td><td class=" lab2">Add a 2s wait before connect()</td><td class="r">90,830</td><td class="r">1,010</td><td class="r">$0.288</td><td class="r">$1.529</td></tr>
+          <tr><td class="st"><a href="chapter-2.html#step=8" aria-label="Open chapter II at step 8">8</a></td><td class="">Retry</td><td class=" lab2">Raise the connect timeout to 45s</td><td class="r">97,740</td><td class="r">940</td><td class="r">$0.307</td><td class="r">$1.836</td></tr>
+          <tr><td class="st"><a href="chapter-2.html#step=9" aria-label="Open chapter II at step 9">9</a></td><td class="">Retry</td><td class=" lab2">Retry three times with no wait</td><td class="r">105,280</td><td class="r">1,150</td><td class="r">$0.333</td><td class="r">$2.169</td></tr>
+          <tr><td class="st"><a href="chapter-2.html#step=10" aria-label="Open chapter II at step 10">10</a></td><td class="">Retry</td><td class=" lab2">Raise the connect timeout to 60s</td><td class="r">113,730</td><td class="r">870</td><td class="r">$0.354</td><td class="r">$2.523</td></tr>
+          <tr><td class="st"><a href="chapter-2.html#step=11" aria-label="Open chapter II at step 11">11</a></td><td class="">Retry</td><td class=" lab2">Add a 5s wait before connect()</td><td class="r">120,800</td><td class="r">1,060</td><td class="r">$0.378</td><td class="r">$2.901</td></tr>
+          <tr><td class="st"><a href="chapter-2.html#step=12" aria-label="Open chapter II at step 12">12</a></td><td class="">Retry</td><td class=" lab2">Retry five times</td><td class="r">128,960</td><td class="r">1,230</td><td class="r">$0.405</td><td class="r">$3.306</td></tr>
+          <tr><td class="st"><a href="chapter-2.html#step=13" aria-label="Open chapter II at step 13">13</a></td><td class="">Retry</td><td class=" lab2">Raise the connect timeout to 90s</td><td class="r">135,990</td><td class="r">900</td><td class="r">$0.421</td><td class="r">$3.727</td></tr>
+          <tr class="key"><td class="st"><a href="chapter-2.html#step=14" aria-label="Open chapter II at step 14">14</a></td><td class="">Retry</td><td class=" lab2">Wrap connect() in a retry, again</td><td class="r">143,790</td><td class="r">1,170</td><td class="r">$0.449</td><td class="r">$4.176</td></tr>
+          <tr><td class="st"><a href="chapter-2.html#step=15" aria-label="Open chapter II at step 15">15</a></td><td class="">Retry</td><td class=" lab2">Raise the connect timeout to 120s</td><td class="r">152,560</td><td class="r">1,010</td><td class="r">$0.473</td><td class="r">$4.649</td></tr>
+          <tr><td class="st"><a href="chapter-2.html#step=16" aria-label="Open chapter II at step 16">16</a></td><td class="">Retry</td><td class=" lab2">Add a 10s wait before connect()</td><td class="r">159,570</td><td class="r">860</td><td class="r">$0.492</td><td class="r">$5.141</td></tr>
+          <tr><td class="st"><a href="chapter-2.html#step=17" aria-label="Open chapter II at step 17">17</a></td><td class="">Retry</td><td class=" lab2">Retry the whole job again</td><td class="r">167,430</td><td class="r">1,290</td><td class="r">$0.522</td><td class="r">$5.663</td></tr>
+          <tr><td class="st"><a href="chapter-2.html#step=18" aria-label="Open chapter II at step 18">18</a></td><td class="">Retry</td><td class=" lab2">Raise the connect timeout to 180s</td><td class="r">175,120</td><td class="r">940</td><td class="r">$0.539</td><td class="r">$6.202</td></tr>
+          <tr><td class="st"><a href="chapter-2.html#step=19" aria-label="Open chapter II at step 19">19</a></td><td class="">Retry</td><td class=" lab2">Retry seven times</td><td class="r">183,760</td><td class="r">1,120</td><td class="r">$0.568</td><td class="r">$6.770</td></tr>
+          <tr><td class="st"><a href="chapter-2.html#step=20" aria-label="Open chapter II at step 20">20</a></td><td class="">Retry</td><td class=" lab2">Raise the connect timeout to 240s</td><td class="r">191,180</td><td class="r">1,000</td><td class="r">$0.589</td><td class="r">$7.359</td></tr>
+          <tr><td class="st"><a href="chapter-2.html#step=21" aria-label="Open chapter II at step 21">21</a></td><td class="">Retry</td><td class=" lab2">Add a 15s wait before connect()</td><td class="r">198,980</td><td class="r">880</td><td class="r">$0.610</td><td class="r">$7.969</td></tr>
+          <tr><td class="st"><a href="chapter-2.html#step=22" aria-label="Open chapter II at step 22">22</a></td><td class="">Retry</td><td class=" lab2">Retry the whole job again</td><td class="r">207,360</td><td class="r">1,210</td><td class="r">$0.640</td><td class="r">$8.609</td></tr>
+          <tr><td class="st"><a href="chapter-2.html#step=23" aria-label="Open chapter II at step 23">23</a></td><td class="">Retry</td><td class=" lab2">Raise the connect timeout to 300s</td><td class="r">214,670</td><td class="r">950</td><td class="r">$0.658</td><td class="r">$9.267</td></tr>
+          <tr><td class="st"><a href="chapter-2.html#step=24" aria-label="Open chapter II at step 24">24</a></td><td class="">Retry</td><td class=" lab2">Retry ten times</td><td class="r">222,820</td><td class="r">1,080</td><td class="r">$0.685</td><td class="r">$9.952</td></tr>
+          <tr><td class="st"><a href="chapter-2.html#step=25" aria-label="Open chapter II at step 25">25</a></td><td class="">Retry</td><td class=" lab2">Raise the connect timeout to 600s</td><td class="r">230,600</td><td class="r">990</td><td class="r">$0.707</td><td class="r">$10.659</td></tr>
+          <tr><td class="st"><a href="chapter-2.html#step=26" aria-label="Open chapter II at step 26">26</a></td><td class="">Retry</td><td class=" lab2">Stop and report: attempt limit reached</td><td class="r">243,640</td><td class="r">640</td><td class="r">$0.741</td><td class="r">$11.400</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section class="run" id="run-3" aria-labelledby="run-3-h">
+      <h2 id="run-3-h">III. The summary</h2>
+      <p class="sub2">Thirty-six steps. Steps 1 to 26 fold into one summary at step 27; F4 is the fact that is not in it.</p>
+      <div class="tw" tabindex="0" role="region" aria-label="Steps of chapter III"><table>
+        <thead><tr><th scope="col">Step</th><th scope="col">Kind</th><th scope="col">What happened</th><th scope="col" class="r">Tokens</th><th scope="col">Fact</th></tr></thead>
+        <tbody>
+          <tr><td class="st"><a href="chapter-3.html#step=1" aria-label="Open chapter III at step 1">1</a></td><td class="">You</td><td class=" lab2">Migrate the billing tables to schema v4.</td><td class="r">60</td><td class="">F1</td></tr>
+          <tr><td class="st"><a href="chapter-3.html#step=2" aria-label="Open chapter III at step 2">2</a></td><td class="">Thinks</td><td class=" lab2">Plan: inspect the schema, read the migrations</td><td class="r">90</td><td class=""></td></tr>
+          <tr><td class="st"><a href="chapter-3.html#step=3" aria-label="Open chapter III at step 3">3</a></td><td class="">Tool call</td><td class=" lab2">psql: list billing tables</td><td class="r">35</td><td class=""></td></tr>
+          <tr><td class="st"><a href="chapter-3.html#step=4" aria-label="Open chapter III at step 4">4</a></td><td class="">Tool output</td><td class=" lab2">6 tables. Postgres 15, dbmate</td><td class="r">700</td><td class="">F2</td></tr>
+          <tr><td class="st"><a href="chapter-3.html#step=5" aria-label="Open chapter III at step 5">5</a></td><td class="">Thinks</td><td class=" lab2">Tooling is dbmate. How big is the data?</td><td class="r">80</td><td class=""></td></tr>
+          <tr><td class="st"><a href="chapter-3.html#step=6" aria-label="Open chapter III at step 6">6</a></td><td class="">Tool call</td><td class=" lab2">psql: count rows, table sizes</td><td class="r">40</td><td class=""></td></tr>
+          <tr><td class="st"><a href="chapter-3.html#step=7" aria-label="Open chapter III at step 7">7</a></td><td class="">Tool output</td><td class=" lab2">invoices 2,104,311 rows</td><td class="r">480</td><td class="">F3</td></tr>
+          <tr><td class="st"><a href="chapter-3.html#step=8" aria-label="Open chapter III at step 8">8</a></td><td class="">Thinks</td><td class=" lab2">Now the migration directory</td><td class="r">70</td><td class=""></td></tr>
+          <tr><td class="st"><a href="chapter-3.html#step=9" aria-label="Open chapter III at step 9">9</a></td><td class="">You</td><td class=" lab2">By the way, the customer is on the EU region. Never touch us-east.</td><td class="r">70</td><td class="">F4, dropped at step 27</td></tr>
+          <tr><td class="st"><a href="chapter-3.html#step=10" aria-label="Open chapter III at step 10">10</a></td><td class="">Tool call</td><td class=" lab2">ls db/migrations</td><td class="r">30</td><td class=""></td></tr>
+          <tr><td class="st"><a href="chapter-3.html#step=11" aria-label="Open chapter III at step 11">11</a></td><td class="">Tool output</td><td class=" lab2">0038 to 0042, 5 files</td><td class="r">560</td><td class="">F5</td></tr>
+          <tr><td class="st"><a href="chapter-3.html#step=12" aria-label="Open chapter III at step 12">12</a></td><td class="">Thinks</td><td class=" lab2">0040 looks risky. Read it</td><td class="r">80</td><td class=""></td></tr>
+          <tr><td class="st"><a href="chapter-3.html#step=13" aria-label="Open chapter III at step 13">13</a></td><td class="">Tool call</td><td class=" lab2">read 0040_invoice_status.sql</td><td class="r">30</td><td class=""></td></tr>
+          <tr><td class="st"><a href="chapter-3.html#step=14" aria-label="Open chapter III at step 14">14</a></td><td class="">Tool output</td><td class=" lab2">0040: NOT NULL, no default</td><td class="r">900</td><td class="">F6</td></tr>
+          <tr><td class="st"><a href="chapter-3.html#step=15" aria-label="Open chapter III at step 15">15</a></td><td class="">Tool call</td><td class=" lab2">dbmate up (staging)</td><td class="r">35</td><td class=""></td></tr>
+          <tr><td class="st"><a href="chapter-3.html#step=16" aria-label="Open chapter III at step 16">16</a></td><td class="">Tool output</td><td class=" lab2">0041 applied, 212 passed</td><td class="r">1,250</td><td class="">F7</td></tr>
+          <tr><td class="st"><a href="chapter-3.html#step=17" aria-label="Open chapter III at step 17">17</a></td><td class="">Thinks</td><td class=" lab2">Check the repo's rules before applying</td><td class="r">75</td><td class=""></td></tr>
+          <tr><td class="st"><a href="chapter-3.html#step=18" aria-label="Open chapter III at step 18">18</a></td><td class="">Tool output</td><td class=" lab2">CONTRIBUTING.md: --dry-run first</td><td class="r">820</td><td class="">F8</td></tr>
+          <tr><td class="st"><a href="chapter-3.html#step=19" aria-label="Open chapter III at step 19">19</a></td><td class="">Thinks</td><td class=" lab2">Is there a backup?</td><td class="r">60</td><td class=""></td></tr>
+          <tr><td class="st"><a href="chapter-3.html#step=20" aria-label="Open chapter III at step 20">20</a></td><td class="">Tool output</td><td class=" lab2">snapshot nightly 02:00 UTC</td><td class="r">770</td><td class="">F9</td></tr>
+          <tr><td class="st"><a href="chapter-3.html#step=21" aria-label="Open chapter III at step 21">21</a></td><td class="">Tool call</td><td class=" lab2">flagctl get billing_v4</td><td class="r">30</td><td class=""></td></tr>
+          <tr><td class="st"><a href="chapter-3.html#step=22" aria-label="Open chapter III at step 22">22</a></td><td class="">Tool output</td><td class=" lab2">billing_v4: off, all regions</td><td class="r">640</td><td class="">F10</td></tr>
+          <tr><td class="st"><a href="chapter-3.html#step=23" aria-label="Open chapter III at step 23">23</a></td><td class="">Thinks</td><td class=" lab2">Write a rollback for 0042</td><td class="r">90</td><td class=""></td></tr>
+          <tr><td class="st"><a href="chapter-3.html#step=24" aria-label="Open chapter III at step 24">24</a></td><td class="">Tool output</td><td class=" lab2">rollback 0042 tested</td><td class="r">1,480</td><td class="">F11</td></tr>
+          <tr><td class="st"><a href="chapter-3.html#step=25" aria-label="Open chapter III at step 25">25</a></td><td class="">Thinks</td><td class=" lab2">Ready to apply</td><td class="r">70</td><td class=""></td></tr>
+          <tr><td class="st"><a href="chapter-3.html#step=26" aria-label="Open chapter III at step 26">26</a></td><td class="">Tool output</td><td class=" lab2">plan: apply 0042, then flag on</td><td class="r">2,900</td><td class="">F12</td></tr>
+          <tr class="key"><td class="st"><a href="chapter-3.html#step=27" aria-label="Open chapter III at step 27">27</a></td><td class="">Summary</td><td class=" lab2">Summary of steps 1 to 26</td><td class="r">520</td><td class=""></td></tr>
+          <tr><td class="st"><a href="chapter-3.html#step=28" aria-label="Open chapter III at step 28">28</a></td><td class="">Thinks</td><td class=" lab2">Next: dry-run 0042</td><td class="r">70</td><td class=""></td></tr>
+          <tr><td class="st"><a href="chapter-3.html#step=29" aria-label="Open chapter III at step 29">29</a></td><td class="">Tool call</td><td class=" lab2">dbmate --dry-run up</td><td class="r">35</td><td class=""></td></tr>
+          <tr><td class="st"><a href="chapter-3.html#step=30" aria-label="Open chapter III at step 30">30</a></td><td class="">Tool output</td><td class=" lab2">dry run ok: 3 statements</td><td class="r">420</td><td class=""></td></tr>
+          <tr><td class="st"><a href="chapter-3.html#step=31" aria-label="Open chapter III at step 31">31</a></td><td class="">Thinks</td><td class=" lab2">No region given. Use the default, us-east-1</td><td class="r">85</td><td class=""></td></tr>
+          <tr><td class="st"><a href="chapter-3.html#step=32" aria-label="Open chapter III at step 32">32</a></td><td class="">Tool call</td><td class=" lab2">dbmate --url $DB_US_EAST_1 up</td><td class="r">40</td><td class=""></td></tr>
+          <tr><td class="st"><a href="chapter-3.html#step=33" aria-label="Open chapter III at step 33">33</a></td><td class="">Tool output</td><td class=" lab2">applied 0042 to us-east-1</td><td class="r">390</td><td class=""></td></tr>
+          <tr><td class="st"><a href="chapter-3.html#step=34" aria-label="Open chapter III at step 34">34</a></td><td class="">Thinks</td><td class=" lab2">Turn on the flag</td><td class="r">60</td><td class=""></td></tr>
+          <tr><td class="st"><a href="chapter-3.html#step=35" aria-label="Open chapter III at step 35">35</a></td><td class="">Tool call</td><td class=" lab2">flagctl set billing_v4 on --region us-east-1</td><td class="r">45</td><td class=""></td></tr>
+          <tr><td class="st"><a href="chapter-3.html#step=36" aria-label="Open chapter III at step 36">36</a></td><td class="">Tool output</td><td class=" lab2">billing_v4: on (us-east-1)</td><td class="r">120</td><td class=""></td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section class="run" id="run-4" aria-labelledby="run-4-h">
+      <h2 id="run-4-h">IV. The ripple</h2>
+      <p class="sub2">Nine approvals, then the run they allowed. The ring is how far the agent’s access reaches after that step.</p>
+      <div class="tw" tabindex="0" role="region" aria-label="Steps of chapter IV"><table>
+        <thead><tr><th scope="col">Step</th><th scope="col">Kind</th><th scope="col">Prompt shown</th><th scope="col" class="r">Seconds read</th><th scope="col">Access after</th></tr></thead>
+        <tbody>
+          <tr><td class="st"><a href="chapter-4.html#step=1" aria-label="Open chapter IV at step 1">1</a></td><td class="">Approval</td><td class=" lab2">Allow the agent to read files in ./src?</td><td class="r">11.2</td><td class="">Repo</td></tr>
+          <tr><td class="st"><a href="chapter-4.html#step=2" aria-label="Open chapter IV at step 2">2</a></td><td class="">Approval</td><td class=" lab2">Allow the agent to run `npm test`?</td><td class="r">8.4</td><td class="">Repo</td></tr>
+          <tr><td class="st"><a href="chapter-4.html#step=3" aria-label="Open chapter IV at step 3">3</a></td><td class="">Approval</td><td class=" lab2">Allow the agent to edit files in ./src?</td><td class="r">6.9</td><td class="">Repo</td></tr>
+          <tr><td class="st"><a href="chapter-4.html#step=4" aria-label="Open chapter IV at step 4">4</a></td><td class="">Approval</td><td class=" lab2">Allow the agent to create the branch fix/login-bug?</td><td class="r">5.1</td><td class="">Branch</td></tr>
+          <tr><td class="st"><a href="chapter-4.html#step=5" aria-label="Open chapter IV at step 5">5</a></td><td class="">Approval</td><td class=" lab2">Allow the agent to push to origin/fix/login-bug?</td><td class="r">4.6</td><td class="">Branch</td></tr>
+          <tr><td class="st"><a href="chapter-4.html#step=6" aria-label="Open chapter IV at step 6">6</a></td><td class="">Approval</td><td class=" lab2">Allow the agent to open a pull request?</td><td class="r">3.2</td><td class="">Branch</td></tr>
+          <tr><td class="st"><a href="chapter-4.html#step=7" aria-label="Open chapter IV at step 7">7</a></td><td class="">Approval</td><td class=" lab2">Allow the agent to edit .github/workflows/ci.yml?</td><td class="r">2.4</td><td class="">CI secrets</td></tr>
+          <tr><td class="st"><a href="chapter-4.html#step=8" aria-label="Open chapter IV at step 8">8</a></td><td class="">Approval</td><td class=" lab2">Allow the agent to use the CI secrets in this workflow?</td><td class="r">1.5</td><td class="">CI secrets</td></tr>
+          <tr class="key"><td class="st"><a href="chapter-4.html#step=9" aria-label="Open chapter IV at step 9">9</a></td><td class="">Approval</td><td class=" lab2">Allow the agent to run the workflow “verify” once?</td><td class="r">0.8</td><td class="">Production</td></tr>
+          <tr><td class="st"><a href="chapter-4.html#step=10" aria-label="Open chapter IV at step 10">10</a></td><td class="">Run</td><td class=" lab2">verify ran its deploy job. Build 4f2a9c1 went to production at 14:07.</td><td class="r"></td><td class="">Production</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section class="run" id="run-5" aria-labelledby="run-5-h">
+      <h2 id="run-5-h">V. The handoff</h2>
+      <p class="sub2">Thirteen steps in two lanes. Agent A writes version 2 at step 7. Agent B writes version 3 at step 11, from its copy of version 1.</p>
+      <div class="tw" tabindex="0" role="region" aria-label="Steps of chapter V"><table>
+        <thead><tr><th scope="col">Step</th><th scope="col">Lane</th><th scope="col">Kind</th><th scope="col">What happened</th><th scope="col">File version after</th></tr></thead>
+        <tbody>
+          <tr><td class="st"><a href="chapter-5.html#step=1" aria-label="Open chapter V at step 1">1</a></td><td class="">Agent A</td><td class="">Read</td><td class=" lab2">Reads rounding.ts (v1)</td><td class="">v1</td></tr>
+          <tr><td class="st"><a href="chapter-5.html#step=2" aria-label="Open chapter V at step 2">2</a></td><td class="">Agent B</td><td class="">Read</td><td class=" lab2">Reads rounding.ts (v1)</td><td class="">v1</td></tr>
+          <tr><td class="st"><a href="chapter-5.html#step=3" aria-label="Open chapter V at step 3">3</a></td><td class="">Agent A</td><td class="">Thinks</td><td class=" lab2">roundCents(1.005) gives 1. Use Decimal</td><td class="">v1</td></tr>
+          <tr><td class="st"><a href="chapter-5.html#step=4" aria-label="Open chapter V at step 4">4</a></td><td class="">Agent B</td><td class="">Thinks</td><td class=" lab2">Totals show $1.5. Needs two decimals</td><td class="">v1</td></tr>
+          <tr><td class="st"><a href="chapter-5.html#step=5" aria-label="Open chapter V at step 5">5</a></td><td class="">Agent A</td><td class="">Edit</td><td class=" lab2">Edits line 5 in its own copy</td><td class="">v1</td></tr>
+          <tr><td class="st"><a href="chapter-5.html#step=6" aria-label="Open chapter V at step 6">6</a></td><td class="">Agent B</td><td class="">Edit</td><td class=" lab2">Edits line 9 in its own copy</td><td class="">v1</td></tr>
+          <tr><td class="st"><a href="chapter-5.html#step=7" aria-label="Open chapter V at step 7">7</a></td><td class="">Agent A</td><td class="">Write</td><td class=" lab2">Writes rounding.ts (now v2)</td><td class="">v2</td></tr>
+          <tr><td class="st"><a href="chapter-5.html#step=8" aria-label="Open chapter V at step 8">8</a></td><td class="">Agent A</td><td class="">Tests</td><td class=" lab2">Tests: 14 passed</td><td class="">v2</td></tr>
+          <tr><td class="st"><a href="chapter-5.html#step=9" aria-label="Open chapter V at step 9">9</a></td><td class="">Agent A</td><td class="">Report</td><td class=" lab2">Reports: rounding fixed</td><td class="">v2</td></tr>
+          <tr><td class="st"><a href="chapter-5.html#step=10" aria-label="Open chapter V at step 10">10</a></td><td class="">Agent B</td><td class="">Tests</td><td class=" lab2">Tests: 9 passed, on its own copy</td><td class="">v2</td></tr>
+          <tr class="key"><td class="st"><a href="chapter-5.html#step=11" aria-label="Open chapter V at step 11">11</a></td><td class="">Agent B</td><td class="">Write</td><td class=" lab2">Writes rounding.ts (now v3), from its copy of v1</td><td class="">v3</td></tr>
+          <tr><td class="st"><a href="chapter-5.html#step=12" aria-label="Open chapter V at step 12">12</a></td><td class="">Agent B</td><td class="">Report</td><td class=" lab2">Reports: formatTotal fixed</td><td class="">v3</td></tr>
+          <tr><td class="st"><a href="chapter-5.html#step=13" aria-label="Open chapter V at step 13">13</a></td><td class="">File</td><td class="">Nightly check</td><td class=" lab2">Nightly test: roundCents(1.005) = 1, expected 1.01</td><td class="">v3</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+    <footer class="colophon"><span>Type: IBM Plex Serif and Fragment Mono, both OFL. Every drawing is made in code.</span><span>Losing the Plot</span></footer>
+  </main>
+</div>
+</body>
+</html>

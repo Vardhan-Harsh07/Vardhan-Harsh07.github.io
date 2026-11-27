@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>II. The receipts · Losing the Plot</title>
+<meta name="description" content="Chapter II of Losing the Plot. A sample agent run you can scrub: the same fix is retried 26 times, each attempt re-sends a longer context, and the bill reaches $11.40.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Losing the Plot">
+<meta property="og:title" content="II. The receipts · Losing the Plot">
+<meta property="og:description" content="Chapter II of Losing the Plot. A sample agent run you can scrub: the same fix is retried 26 times, each attempt re-sends a longer context, and the bill reaches $11.40.">
+<meta property="og:url" content="https://vardhan.live/losing-the-plot/chapter-2.html">
+<meta property="og:image" content="https://vardhan.live/losing-the-plot/og/chapter-2.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="II. The receipts · Losing the Plot">
+<meta name="twitter:description" content="Chapter II of Losing the Plot. A sample agent run you can scrub: the same fix is retried 26 times, each attempt re-sends a longer context, and the bill reaches $11.40.">
+<meta name="twitter:image" content="https://vardhan.live/losing-the-plot/og/chapter-2.jpg">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/ibm-plex-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/chapter.css">
+<link rel="stylesheet" href="css/instruments.css">
+<script type="module" src="js/chapters/chapter-2.js"></script>
+</head>
+<body>
+<a class="skip" href="#essay">Skip to the essay</a>
+<div class="page">
+  <aside class="ruler" aria-hidden="true">
+    <div class="numeral">II</div>
+    <div class="ticks" id="ticks"><div class="head"></div></div>
+  </aside>
+  <main>
+    <header class="topline">
+      <a class="brand" href="index.html">Losing the Plot</a>
+      <nav aria-label="Chapters">
+        <a href="chapter-1.html">Previous: I</a>
+        <a href="index.html">Contents</a>
+        <a href="chapter-3.html">Next: III</a>
+      </nav>
+    </header>
+
+    <section class="lede">
+      <div>
+        <p class="kicker">Chapter II of V. The receipts. <span class="live" id="kicker">Attempt 8 of 26</span></p>
+        <h1>The retry that cost <em>$11.40.</em></h1>
+        <p class="sub">Every retry re-reads everything that came before.</p>
+      </div>
+      <p class="margin-note">This is a sample run, written for the essay and labelled as one. The prices are illustrative: $3 per million tokens in, $15 per million out, no caching.</p>
+    </section>
+
+    <section class="instrument" id="instrument" aria-label="A receipt spool: one receipt per retry, with a running total and a spending limit">
+      <div class="static-frame">
+<!--snap-->
+<div class="snap"> <div class="spool"> <div class="ledger"> <p class="req"><span class="mk" aria-hidden="true">✱</span>Your request: <span class="q">Make the nightly export job pass.</span></p> <p class="price">Illustrative prices: $3 per million tokens in, $15 per million out. Each receipt is rounded to a tenth of a cent.</p> <div class="total"><span class="lab">Running total</span><span class="num">$4.18</span><span class="exact">$4.176 after 14 receipts</span></div> </div> <div class="tape" role="img" aria-label="The receipt tape, newest receipt on top"><div class="cut-line">Your limit, $4.00. A budget stops the run here.</div><div class="rc key" title="Receipt 14: 143,790 in at $3 per million is $0.4314; 1,170 out at $15 per million is $0.0175"><span class="no">№ 14</span><span class="what">Wrap connect() in a retry, again</span><span class="num">in 143,790 · out 1,170</span><span class="amt">$0.449</span><i class="bar" style="width:59.0%"></i></div><div class="rc " title="Receipt 13: 135,990 in at $3 per million is $0.4080; 900 out at $15 per million is $0.0135"><span class="no">№ 13</span><span class="what">Raise the connect timeout to 90s</span><span class="num">in 135,990 · out 900</span><span class="amt">$0.421</span><i class="bar" style="width:55.8%"></i></div><div class="rc " title="Receipt 12: 128,960 in at $3 per million is $0.3869; 1,230 out at $15 per million is $0.0185"><span class="no">№ 12</span><span class="what">Retry five times</span><span class="num">in 128,960 · out 1,230</span><span class="amt">$0.405</span><i class="bar" style="width:52.9%"></i></div><div class="rc " title="Receipt 11: 120,800 in at $3 per million is $0.3624; 1,060 out at $15 per million is $0.0159"><span class="no">№ 11</span><span class="what">Add a 5s wait before connect()</span><span class="num">in 120,800 · out 1,060</span><span class="amt">$0.378</span><i class="bar" style="width:49.6%"></i></div><div class="rc " title="Receipt 10: 113,730 in at $3 per million is $0.3412; 870 out at $15 per million is $0.0131"><span class="no">№ 10</span><span class="what">Raise the connect timeout to 60s</span><span class="num">in 113,730 · out 870</span><span class="amt">$0.354</span><i class="bar" style="width:46.7%"></i></div><div class="rc " title="Receipt 9: 105,280 in at $3 per million is $0.3158; 1,150 out at $15 per million is $0.0173"><span class="no">№ 09</span><span class="what">Retry three times with no wait</span><span class="num">in 105,280 · out 1,150</span><span class="amt">$0.333</span><i class="bar" style="width:43.2%"></i></div><div class="more">8 earlier receipts</div></div> </div> <dl class="readouts"> <div><dt>Input this attempt</dt><dd data-v="143,790 tokens"><span class="flip">143,790 tokens</span></dd><div class="rs" data-v="3.2 times attempt 1"><span class="flip">3.2 times attempt 1</span></div></div> <div><dt>Cost of this receipt</dt><dd data-v="$0.449"><span class="flip">$0.449</span></dd><div class="rs" data-v="2.9 times attempt 1"><span class="flip">2.9 times attempt 1</span></div></div> <div><dt>With your limit</dt><dd data-v="Stops at № 14, saves $7.22"><span class="flip">Stops at № 14, saves $7.22</span></dd><div class="rs" data-v="$4.176 spent, instead of $11.40"><span class="flip">$4.176 spent, instead of $11.40</span></div></div> </dl> </div>
+<!--/snap-->
+        <p class="keyhint">Receipt 14 of 26 with a $4.00 limit, shown as a still. Turn on JavaScript to play the run and move the limit.</p>
+      </div>
+      <div class="live">
+        <div class="snap">
+          <div class="spool">
+            <div class="ledger">
+              <p class="req"><span class="mk" aria-hidden="true">✱</span>Your request: <span class="q">Make the nightly export job pass.</span></p>
+              <p class="price">Illustrative prices: $3 per million tokens in, $15 per million out. Each receipt is rounded to a tenth of a cent.</p>
+              <div class="total"><span class="lab">Running total</span><span class="num" id="total">$0.00</span><span class="exact" id="exact"></span></div>
+            </div>
+            <div class="tape" id="tape" role="img" aria-label="The receipt tape, newest receipt on top"></div>
+          </div>
+          <dl class="readouts">
+          <div><dt>Input this attempt</dt><dd id="r1">…</dd><div class="rs" id="r1s"></div></div>
+          <div><dt>Cost of this receipt</dt><dd id="r2">…</dd><div class="rs" id="r2s"></div></div>
+          <div><dt>With your limit</dt><dd id="r3">…</dd><div class="rs" id="r3s"></div></div>
+        </dl>
+        </div>
+        <div class="ending" id="ending" hidden>
+          <blockquote>“I could not make the export job pass in 26 attempts. Every attempt failed with ETIMEDOUT.”</blockquote>
+          <p>The agent’s final report, attempt 26. (It does not mention the cost.)</p>
+        </div>
+        <div class="controls">
+          <button type="button" data-play aria-pressed="false">Play</button>
+          <input data-scrub id="scrub" type="range" min="1" max="10" value="1" aria-label="Step">
+          <div class="speeds" role="group" aria-label="Speed">
+            <button type="button" data-speed="0.5" aria-pressed="false">0.5×</button><button type="button" data-speed="1" aria-pressed="true">1×</button><button type="button" data-speed="5" aria-pressed="false">5×</button>
+          </div>
+        </div>
+        <p class="keyhint">Left and right arrow keys step through the run.</p>
+        <div class="ctl-line"><label for="limit">Spending limit</label><input type="range" id="limit" min="0.5" max="12" step="0.1" value="4" aria-describedby="limhelp"><output id="limitv" for="limit">$4.00</output></div>
+        <p class="keyhint" id="limhelp">Drag the limit. The dashed cut line shows where a budget would have stopped the run.</p>
+      </div>
+    </section>
+
+    <section class="prose" id="essay">
+      <p>You asked for one thing: <span class="g u ask">make the nightly export job pass</span>. The job failed with a timeout connecting to the reports database, so the agent did the reasonable thing and raised the timeout. It failed again, so it raised it again. Every attempt printed a <span class="g rc">receipt</span>, on the right, and each receipt is a little more expensive than the one before it.</p>
+      <p>Why, if the fix is the same? Because a model has no memory between calls. To make attempt 12 the harness sends everything again: the instructions, the files the agent read, every patch it has tried and every failed test log. Attempt 1 sent 45,540 tokens. Attempt 12 sent 128,960. Attempt 26 sent 243,640. The bar under each receipt is that input, and it only grows. The output barely changes, about a thousand tokens of near-identical patch each time, so the bill is almost entirely the agent re-reading its own failures.</p>
+      <p>That makes the cost worse than linear. Each retry costs more than the last, so the total grows roughly with the square of the number of retries: twice as many attempts is closer to four times the bill. Prompt caching helps, because a repeated prefix is billed at a fraction of the normal rate, but it flattens the curve and does not remove it. The new tokens and the output are still full price, and the context is still growing. The total here is $11.40, and every receipt is on the tape.</p>
+      <p>Nothing in the arithmetic is wrong, and nothing in the agent is broken. The error was identical every time, <span class="g c">ETIMEDOUT</span>, because the reports database was down for maintenance, and no timeout setting survives a database that is switched off. A person would have checked a status page after the third attempt. The agent saw a failure, found a plausible knob and turned it, which is what a retry loop is.</p>
+      <p>Now move the limit. A <span class="g cut">cut line</span> at $4.00 stops the run at receipt № 14 and saves $7.22. The orange receipt is the one that crosses it. Everything above the line is spending nobody agreed to. <button type="button" class="pause" data-pause-all>Pause everything.</button></p>
+      <p>A limit is crude, and that is its virtue. It does not know whether attempt 15 would have worked. It only knows that nobody agreed to spend more than $4.00 on this, and that turns an open-ended loop into a bounded one. What to do when the limit is hit, and how to make retries smarter than blind repetition, is on the fixes page.</p>
+      <p class="next">An agent can spend money without noticing. It can also forget what it was told. <a href="chapter-3.html">Chapter III is about forgetting on purpose.</a></p>
+    </section>
+
+    <footer class="colophon"><span>Type: IBM Plex Serif and Fragment Mono, both OFL. Every drawing is made in code.</span><span>Chapter II of V</span></footer>
+  </main>
+</div>
+</body>
+</html>
