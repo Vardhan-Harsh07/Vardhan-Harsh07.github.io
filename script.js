@@ -13,7 +13,7 @@ const CLUSTERS = [
   { x: 0.90, y: 0.14, terms: ['Enterprise', 'Onboarding', 'SOPs', 'Support', 'Debugging', 'DNS', 'SPF', 'DMARC'] },
   { x: 0.62, y: 0.06, terms: ['Springer', 'ICICC-2026', 'Health ML', 'Cosmology'] },
   { x: 0.38, y: 0.05, terms: ['Next.js', 'React', 'Tailwind CSS', 'Hono', 'Vercel', 'Trigger.dev', 'pgvector', 'Briefings', 'Reddit'] },
-  { x: 0.67, y: 0.56, terms: ['TypeScript', 'Python', 'Node.js', 'JavaScript', 'SQL', 'C++', 'Postgres', 'Drizzle', 'Zod', 'Playwright', 'three.js', 'Chrome extension'] },
+  { x: 0.67, y: 0.56, terms: ['TypeScript', 'Python', 'Node.js', 'JavaScript', 'SQL', 'C++', 'Postgres', 'Drizzle', 'Zod', 'Playwright', 'three.js', 'Web Audio', 'Chrome extension'] },
 ];
 
 function seeded(seed) {
@@ -239,7 +239,8 @@ const SOURCES = {
   12: ['realcheck', 'RealCheck'],
   13: ['clypso', 'Clypso'],
   14: ['treadle', 'Treadle'],
-  15: ['waystub', 'Waystub'],
+  15: ['groovebox', 'Groovebox'],
+  16: ['losing-the-plot', 'Losing the Plot'],
 };
 const SOURCE_COUNT = Object.keys(SOURCES).length;
 
@@ -254,11 +255,11 @@ const ANSWERS = [
   },
   {
     ask: 'What has he shipped?',
-    match: /\b(ship|shipped|built|build|projects?|made|portfolio|stamp|realcheck|treadle|extension|email|dns)\b/i,
-    keys: ['shipped', 'built', 'projects', 'portfolio', 'made', 'products', 'work', 'krishi', 'talentscout', 'arcflip', 'stamp', 'realcheck', 'treadle', 'extension'],
+    match: /\b(ship|shipped|built|build|projects?|made|portfolio|stamp|realcheck|treadle|plot|essay|extension|email|dns)\b/i,
+    keys: ['shipped', 'built', 'projects', 'portfolio', 'made', 'products', 'work', 'krishi', 'talentscout', 'arcflip', 'stamp', 'realcheck', 'treadle', 'plot', 'essay', 'extension'],
     parts: 3,
     terms: ['DNS', 'SPF', 'DMARC', 'Chrome extension', 'three.js', 'LangGraph', 'CNN', 'TensorRT'],
-    text: "Stamp, which runs the DNS checks Gmail and Outlook make and tells you how to fix your domain [11]. RealCheck, a Chrome extension that grades product reviews from A to F, entirely in your browser [12]. Treadle, a UI concept for a foot pedal that runs AI agents [14]. Before those: a multi-agent deep-research system that plans, searches, checks its own claims and writes cited reports [4]. Krishi Saahayak, which spots 38 crop diseases from a leaf photo at 99.55% accuracy and runs in real time on TensorRT [5]. TalentScout, a screening bot that writes interview questions for each candidate's stack [8]. And at Arcflip, the scoring engine that ranks candidates for career matching [2].",
+    text: "Stamp, which runs the DNS checks Gmail and Outlook make and tells you how to fix your domain [11]. RealCheck, a Chrome extension that grades product reviews from A to F, entirely in your browser [12]. Treadle, a UI concept for a foot pedal that runs AI agents [14]. Losing the Plot, a playable essay on how agents fail [16]. Before those: a multi-agent deep-research system that plans, searches, checks its own claims and writes cited reports [4]. Krishi Saahayak, which spots 38 crop diseases from a leaf photo at 99.55% accuracy and runs in real time on TensorRT [5]. TalentScout, a screening bot that writes interview questions for each candidate's stack [8]. And at Arcflip, the scoring engine that ranks candidates for career matching [2].",
   },
   {
     ask: 'Can he work with customers?',
@@ -270,11 +271,11 @@ const ANSWERS = [
   },
   {
     ask: "What's he building now?",
-    match: /\b(now|currently|current|building|next|reddit\w*|clypso|waystub|youtube|side)\b/i,
-    keys: ['now', 'currently', 'building', 'next', 'reddit', 'redditmind', 'clypso', 'waystub', 'youtube', 'latest', 'today', 'recent'],
+    match: /\b(now|currently|current|building|next|reddit\w*|clypso|groovebox|drums?|beats?|music|youtube|side)\b/i,
+    keys: ['now', 'currently', 'building', 'next', 'reddit', 'redditmind', 'clypso', 'groovebox', 'drums', 'beats', 'music', 'youtube', 'latest', 'today', 'recent'],
     parts: 2,
     terms: ['Next.js', 'Hono', 'Claude API', 'pgvector', 'Reddit', 'TypeScript'],
-    text: "Clypso [13], which turns a YouTube video into a summary, key points, verified quotes, chapters and social posts from one link or one API call. Its website is up but the product is still being built. Alongside it, RedditMind, an agent that writes you a morning briefing from your subreddits [3], and next in line is Waystub, a trip planner set as a railway timetable [15]. On the side, he's learning the ins and outs of Meta ads.",
+    text: "Clypso [13], which turns a YouTube video into a summary, key points, verified quotes, chapters and social posts from one link or one API call. Its website is up but the product is still being built. Alongside it: RedditMind, an agent that writes you a morning briefing from your subreddits [3], and Groovebox, a library of drum patterns you can play, change and take into your music software [15]. On the side, he's learning the ins and outs of Meta ads.",
   },
   {
     ask: 'Where is his research?',
@@ -578,7 +579,8 @@ const EXHIBITS = [
   ['papers', 'Papers', ['Springer', 'ICICC-2026', 'Health ML', 'Cosmology']],
   ['krishi', 'Krishi Saahayak', ['CNN', 'TensorRT', 'Ensemble', '38 classes', 'TensorFlow', 'Keras']],
   ['redditmind', 'RedditMind', ['Next.js', 'pgvector', 'Trigger.dev', 'Briefings', 'Reddit']],
-  ['waystub', 'Waystub', ['React', 'TypeScript']],
+  ['groovebox', 'Groovebox', ['Next.js', 'React', 'TypeScript', 'Web Audio']],
+  ['losing-the-plot', 'Losing the Plot', ['JavaScript', 'Agent harnesses', 'Tool use']],
   ['talentscout', 'TalentScout', ['Zephyr-7B', 'Hugging Face', 'Streamlit', 'Prompt engineering']],
   ['bennett', 'Education', ['Python', 'SQL', 'C++']],
 ];
@@ -985,148 +987,549 @@ async function runRealCheck() {
 }
 rcButton.addEventListener('click', runRealCheck);
 
-/* ---------- Waystub: a timetable whose times follow the stops ---------- */
+/* ---------- Groovebox: a record you can play, each ring an instrument ---------- */
 
-const WAY_DAYS = [{ name: 'Day 1', weekday: 'Tue' }, { name: 'Day 2', weekday: 'Wed' }, { name: 'Day 3', weekday: 'Thu' }];
-const WAY_STOPS = {
-  eiffel: { name: 'Eiffel Tower', visit: 90 },
-  louvre: { name: 'Louvre', visit: 150, closed: 'Tue' },
-  seine: { name: 'Walk along the Seine', visit: 60 },
-  orsay: { name: 'Musée d’Orsay', visit: 120 },
-  versailles: { name: 'Versailles', visit: 240 },
-  montmartre: { name: 'Montmartre', visit: 90 },
-  notredame: { name: 'Notre-Dame', visit: 60 },
-  marais: { name: 'Le Marais', visit: 120 },
+// One bar each of four patterns from Groovebox. x hit, X accent, o ghost, . rest.
+// Bass entries are [step, scale degree, accent, slides into the next note].
+const GROOVES = [
+  {
+    name: 'House', bpm: 124, swing: 0.54, root: 33, bass: 'synth', label: '#F85581',
+    why: 'A kick on every beat, claps on 2 and 4, and open hats in the gaps between the kicks.',
+    rows: { kick: 'x...x...x...x...', clap: '....X.......X...', closedHat: 'xo.xXo.xxo.xXo.x', openHat: '..x...x...x...x.' },
+    notes: [[2, 0], [6, 7], [10, 0], [14, 4, 1]],
+  },
+  {
+    name: 'Dembow', bpm: 94, swing: 0.5, root: 33, bass: '808', label: '#F4E151',
+    why: 'The kick stays straight while the snare lands in threes on top. The rim ring is empty: add to it.',
+    rows: { kick: 'x...x...x...x...', snare: '...x..x....x..x.', rim: '................', closedHat: 'x.x.x.x.x.x.x.x.' },
+    notes: [[0, 0, 1], [3, 0], [6, 0], [8, -2], [11, -2], [14, -1]],
+  },
+  {
+    name: 'Amapiano', bpm: 112, swing: 0.56, root: 41, bass: 'log', label: '#7FE06A',
+    why: 'The log drum is the tune here. It plays between the kicks, over shakers that never stop.',
+    rows: { kick: 'x...x...x...x...', clap: '....x.......x...', tom: '..x...x...x...xx', shaker: 'oxXooxXooxXooxXx' },
+    notes: [[3, 0, 1], [6, 0], [10, 4], [11, 3, 0, 1], [14, 0]],
+  },
+  {
+    name: 'UK drill', bpm: 142, swing: 0.52, root: 28, bass: '808', label: '#FF8A3D',
+    why: 'One snare a bar, on beat 3, so it feels half as fast as it is. The hats skip and the 808 slides.',
+    rows: { kick: 'x......x..x.....', snare: '........x.......', closedHat: 'x..x..x.x..x..x.', openHat: '.............x..' },
+    notes: [[0, 0], [7, 0], [10, 0, 0, 1]],
+  },
+];
+const GB_PARTS = {
+  kick: ['Kick', '#F85581'], bass: ['Bass', '#F4E151'], clap: ['Clap', '#FF96D3'], snare: ['Snare', '#FFB848'], rim: ['Rim', '#7A97FB'],
+  tom: ['Tom', '#C67EFF'], closedHat: ['Hat', '#61E4CD'], openHat: ['Open hat', '#47C3F7'], shaker: ['Shaker', '#7FE06A'],
 };
-const wayPlan = [['eiffel', 'louvre', 'seine'], ['orsay', 'versailles', 'montmartre'], ['notredame', 'marais']];
-const WAY_START = 9 * 60;
-const WAY_END = 18 * 60;
-const WAY_LEG = 25;
-const wayEx = document.querySelector('#waystub');
-const wayDays = wayEx.querySelector('.tt-days');
-const wayWarn = wayEx.querySelector('.tt-warn');
-let wayPicked = null;
-let wayDragged = null;
+const GB_ORDER = ['kick', 'bass', 'clap', 'snare', 'rim', 'tom', 'closedHat', 'openHat', 'shaker'];
+const GB_RADII = [108, 150, 192, 234, 276];
+const GB_VELOCITY = { hit: 0.8, accent: 1, ghost: 0.35 };
+const SVG_NS = 'http://www.w3.org/2000/svg';
 
-const clock = (minutes) => `${String(Math.floor(minutes / 60)).padStart(2, '0')}:${String(minutes % 60).padStart(2, '0')}`;
+const gb = document.querySelector('.gb');
+const gbRings = gb.querySelector('.gb-rings');
+const gbCrate = gb.querySelector('.gb-crate');
+const gbPartsEl = gb.querySelector('.gb-parts');
+const gbSweep = gb.querySelector('.gb-sweep');
+const gbPlay = gb.querySelector('.gb-play');
+const gbWhy = document.querySelector('.gb-why');
+const gbReset = document.querySelector('.gb-reset');
 
-function moveStop(id, day, index = wayPlan[day].length) {
-  const from = wayPlan.findIndex((d) => d.includes(id));
-  const at = wayPlan[from].indexOf(id);
-  wayPlan[from].splice(at, 1);
-  if (from === day && at < index) index -= 1;
-  wayPlan[day].splice(index, 0, id);
-  wayPicked = null;
-  renderWaystub(id);
+// Each part becomes sixteen slots: null, or { v: 'hit' | 'accent' | 'ghost', note, glide }
+function loadGroove(groove) {
+  const parts = {};
+  for (const [part, row] of Object.entries(groove.rows)) {
+    parts[part] = [...row].map((ch) => (ch === '.' ? null : { v: { x: 'hit', X: 'accent', o: 'ghost' }[ch] }));
+  }
+  parts.bass = Array(16).fill(null);
+  for (const [step, note, accent, glide] of groove.notes) parts.bass[step] = { v: accent ? 'accent' : 'hit', note, glide: !!glide };
+  return parts;
 }
+const gbBeats = GROOVES.map(loadGroove);
+const gbEdited = GROOVES.map(() => false);
+const gbMuted = new Set();
+let gbNow = 0;
+let gbCells = [];
+let gbFocus = [0, 0];
+const gbPartNames = (index = gbNow) => GB_ORDER.filter((part) => gbBeats[index][part]);
 
-function renderWaystub(focusId) {
-  const problems = [];
-  wayDays.replaceChildren(...wayPlan.map((stops, d) => {
-    const column = document.createElement('div');
-    column.className = 'tt-day';
-    column.dataset.day = d;
-    const heading = document.createElement('h4');
-    heading.append(WAY_DAYS[d].name, Object.assign(document.createElement('span'), { textContent: WAY_DAYS[d].weekday }));
-    const list = document.createElement('ol');
-    list.className = 'tt-stops';
-    let t = WAY_START;
-    stops.forEach((id, i) => {
-      if (i) t += WAY_LEG;
-      const stop = WAY_STOPS[id];
-      const li = document.createElement('li');
-      li.className = 'tt-stop';
-      li.draggable = true;
-      li.tabIndex = 0;
-      li.dataset.id = id;
-      li.setAttribute('aria-label', `${stop.name} at ${clock(t)}, ${WAY_DAYS[d].name}. Press Enter to move it.`);
-      li.append(Object.assign(document.createElement('time'), { textContent: clock(t) }), Object.assign(document.createElement('span'), { textContent: stop.name }));
-      if (stop.closed === WAY_DAYS[d].weekday) {
-        li.classList.add('closed');
-        problems.push(`${stop.name} is closed on ${WAY_DAYS[d].weekday === 'Tue' ? 'Tuesdays' : WAY_DAYS[d].weekday}. Move it to another day.`);
-      }
-      if (wayPicked === id) li.classList.add('picked');
-      t += stop.visit;
-      list.append(li);
+// A rounded dash along a ring; the ends are pulled in so round caps never touch the next step
+function ringArc(radius, step, cap) {
+  const inset = 0.026 + cap / radius;
+  const from = ((step - 0.5) / 16) * Math.PI * 2 - Math.PI / 2 + inset;
+  const to = ((step + 0.5) / 16) * Math.PI * 2 - Math.PI / 2 - inset;
+  const at = (angle) => `${(Math.cos(angle) * radius).toFixed(2)} ${(Math.sin(angle) * radius).toFixed(2)}`;
+  return `M${at(from)}A${radius} ${radius} 0 0 1 ${at(to)}`;
+}
+const svgEl = (name, attrs) => {
+  const el = document.createElementNS(SVG_NS, name);
+  for (const [key, value] of Object.entries(attrs)) el.setAttribute(key, value);
+  return el;
+};
+
+function buildDisc() {
+  [0, 4, 8, 12].forEach((step, i) => {
+    const angle = (step / 16) * Math.PI * 2 - Math.PI / 2;
+    const text = svgEl('text', { class: 'gb-beat', x: Math.cos(angle) * 331, y: Math.sin(angle) * 331, 'aria-hidden': 'true' });
+    text.textContent = i + 1;
+    gbRings.append(text);
+  });
+  gbCells = GB_RADII.map((radius, ring) => {
+    const group = svgEl('g', { class: 'gb-ring' });
+    const cells = Array.from({ length: 16 }, (_, step) => {
+      const cell = svgEl('g', { class: 'gb-hit', role: 'checkbox', tabindex: '-1', 'data-ring': ring, 'data-step': step });
+      cell.style.setProperty('--lag', `${step * 14}ms`);
+      cell.append(svgEl('path', { class: 'area', d: ringArc(radius, step, -0.026 * radius) }), svgEl('path', { class: 'cut', d: ringArc(radius, step, 10) }));
+      group.append(cell);
+      return cell;
     });
-    const end = document.createElement('p');
-    end.className = 'tt-end';
-    end.textContent = stops.length ? `Ends ${clock(t)}` : 'Free day';
-    if (t > WAY_END) {
-      end.classList.add('late');
-      problems.push(`${WAY_DAYS[d].name} runs to ${clock(t)}, past 18:00.`);
-    }
-    if (wayPicked) column.classList.add('target');
-    column.append(heading, list, end);
-    return column;
-  }));
-  wayWarn.classList.toggle('clear', !problems.length);
-  wayWarn.textContent = problems.length ? problems.join(' ') : 'All clear. Every stop is open and every day ends by 18:00.';
-  if (focusId) wayDays.querySelector(`[data-id="${focusId}"]`)?.focus({ preventScroll: true });
+    gbRings.append(group);
+    return cells;
+  });
 }
 
-wayDays.addEventListener('dragstart', (e) => {
-  const li = e.target.closest('.tt-stop');
-  if (!li) return;
-  wayDragged = li.dataset.id;
-  e.dataTransfer.setData('text/plain', wayDragged);
-  e.dataTransfer.effectAllowed = 'move';
-  requestAnimationFrame(() => li.classList.add('dragging'));
-});
-wayDays.addEventListener('dragend', () => { wayDragged = null; renderWaystub(); });
-wayDays.addEventListener('dragover', (e) => {
-  const column = e.target.closest('.tt-day');
-  if (!column || !wayDragged) return;
-  e.preventDefault();
-  wayDays.querySelectorAll('.tt-day').forEach((c) => c.classList.toggle('over', c === column));
-});
-wayDays.addEventListener('drop', (e) => {
-  const column = e.target.closest('.tt-day');
-  if (!column || !wayDragged) return;
-  e.preventDefault();
-  const items = [...column.querySelectorAll('.tt-stop:not(.dragging)')];
-  const before = items.findIndex((li) => e.clientY < li.getBoundingClientRect().top + li.offsetHeight / 2);
-  const day = Number(column.dataset.day);
-  const index = before === -1 ? wayPlan[day].filter((id) => id !== wayDragged).length : wayPlan[day].filter((id) => id !== wayDragged).indexOf(items[before].dataset.id);
-  const id = wayDragged;
-  wayDragged = null;
-  const from = wayPlan.findIndex((d) => d.includes(id));
-  wayPlan[from].splice(wayPlan[from].indexOf(id), 1);
-  wayPlan[day].splice(index, 0, id);
-  renderWaystub(id);
-});
+function drawCell(ring, step) {
+  const part = gbPartNames()[ring];
+  const hit = gbBeats[gbNow][part][step];
+  const cell = gbCells[ring][step];
+  cell.setAttribute('aria-checked', String(!!hit));
+  cell.setAttribute('aria-label', `${GB_PARTS[part][0]}, beat ${Math.floor(step / 4) + 1}, step ${(step % 4) + 1}`);
+  if (hit) cell.dataset.v = hit.v; else delete cell.dataset.v;
+}
 
-// Tap or press Enter on a stop, then on a day, to move it without dragging
-wayDays.addEventListener('click', (e) => {
-  const li = e.target.closest('.tt-stop');
-  if (li) {
-    wayPicked = wayPicked === li.dataset.id ? null : li.dataset.id;
-    renderWaystub(li.dataset.id);
-    if (wayPicked) wayWarn.textContent = `Now tap the day to move ${WAY_STOPS[wayPicked].name} to.`;
-    return;
+function drawGroove() {
+  const groove = GROOVES[gbNow];
+  const names = gbPartNames();
+  gb.style.setProperty('--label', groove.label);
+  gbWhy.textContent = groove.why;
+  gbReset.hidden = !gbEdited[gbNow];
+  names.forEach((part, ring) => {
+    const group = gbCells[ring][0].parentNode;
+    group.style.setProperty('--c', GB_PARTS[part][1]);
+    group.classList.toggle('muted', gbMuted.has(part));
+    for (let step = 0; step < 16; step += 1) drawCell(ring, step);
+  });
+  gbCrate.querySelectorAll('.gb-sleeve').forEach((sleeve, i) => sleeve.setAttribute('aria-pressed', String(i === gbNow)));
+  gbPartsEl.replaceChildren(...names.map((part) => {
+    const button = Object.assign(document.createElement('button'), { type: 'button', className: 'gb-part', textContent: GB_PARTS[part][0] });
+    button.dataset.part = part;
+    button.style.setProperty('--c', GB_PARTS[part][1]);
+    button.setAttribute('aria-label', `Mute ${GB_PARTS[part][0]}`);
+    button.setAttribute('aria-pressed', String(gbMuted.has(part)));
+    return button;
+  }));
+}
+
+function buildCrate() {
+  GROOVES.forEach((groove, i) => {
+    const sleeve = Object.assign(document.createElement('button'), { type: 'button', className: 'gb-sleeve' });
+    sleeve.style.setProperty('--label', groove.label);
+    const art = Object.assign(document.createElement('span'), { className: 'art' });
+    const svg = svgEl('svg', { viewBox: '-345 -345 690 690', 'aria-hidden': 'true' });
+    // The sleeve shows only what defines the genre: the kick inside, the backbeat or log drum outside
+    const outer = groove.bass === 'log' ? 'bass' : gbBeats[i].snare ? 'snare' : 'clap';
+    [['kick', 120], [outer, 230]].forEach(([part, radius]) => gbBeats[i][part].forEach((hit, step) => {
+      if (hit) svg.append(svgEl('path', { d: ringArc(radius, step, 14), style: 'stroke-width:46' }));
+    }));
+    art.append(svg);
+    const name = Object.assign(document.createElement('span'), { className: 'name', textContent: groove.name });
+    name.append(Object.assign(document.createElement('small'), { textContent: `${groove.bpm} BPM` }));
+    sleeve.append(art, name);
+    sleeve.addEventListener('click', () => pickGroove(i));
+    gbCrate.append(sleeve);
+  });
+}
+
+/* Sound: every voice is made from oscillators and noise, nothing is downloaded */
+let gbCtx = null;
+let gbOut = null;
+let gbNoise = null;
+let gbTimer = 0;
+let gbFrame = 0;
+let gbBarStart = 0;
+let gbStepIndex = 0;
+let gbOpenHat = null;
+let gbLitStep = -1;
+
+function gbAudio() {
+  if (gbCtx) return;
+  gbCtx = new (window.AudioContext || window.webkitAudioContext)();
+  const squash = gbCtx.createDynamicsCompressor();
+  squash.threshold.value = -14;
+  squash.ratio.value = 4;
+  squash.attack.value = 0.004;
+  squash.release.value = 0.12;
+  gbOut = gbCtx.createGain();
+  gbOut.gain.value = 0.7;
+  gbOut.connect(squash).connect(gbCtx.destination);
+  gbNoise = gbCtx.createBuffer(1, gbCtx.sampleRate, gbCtx.sampleRate);
+  const data = gbNoise.getChannelData(0);
+  for (let i = 0; i < data.length; i += 1) data[i] = Math.random() * 2 - 1;
+}
+
+function gbEnvelope(t, peak, decay, attack = 0.002) {
+  const gain = gbCtx.createGain();
+  gain.gain.setValueAtTime(0.0001, t);
+  gain.gain.linearRampToValueAtTime(Math.max(peak, 0.001), t + attack);
+  gain.gain.exponentialRampToValueAtTime(0.0001, t + attack + decay);
+  gain.connect(gbOut);
+  return gain;
+}
+function gbTone(t, { type = 'sine', from, to = from, drop = 0.05, peak, decay, filter }) {
+  const osc = gbCtx.createOscillator();
+  osc.type = type;
+  osc.frequency.setValueAtTime(from, t);
+  if (to !== from) osc.frequency.exponentialRampToValueAtTime(to, t + drop);
+  const env = gbEnvelope(t, peak, decay);
+  if (filter) {
+    const low = gbCtx.createBiquadFilter();
+    low.type = 'lowpass';
+    low.frequency.setValueAtTime(filter * 3, t);
+    low.frequency.exponentialRampToValueAtTime(filter, t + decay * 0.6);
+    osc.connect(low).connect(env);
+  } else osc.connect(env);
+  osc.start(t);
+  osc.stop(t + decay + 0.06);
+  return osc;
+}
+function gbHiss(t, { type = 'highpass', freq, q = 0.7, peak, decay, attack }) {
+  const source = gbCtx.createBufferSource();
+  source.buffer = gbNoise;
+  source.loop = true;
+  const filter = gbCtx.createBiquadFilter();
+  filter.type = type;
+  filter.frequency.value = freq;
+  filter.Q.value = q;
+  const env = gbEnvelope(t, peak, decay, attack);
+  source.connect(filter).connect(env);
+  source.start(t, Math.random() * 0.4);
+  source.stop(t + decay + 0.08);
+  return env;
+}
+
+const MINOR = [0, 2, 3, 5, 7, 8, 10];
+function bassFreq(groove, degree) {
+  const octave = Math.floor(degree / 7);
+  const midi = groove.root + octave * 12 + MINOR[degree - octave * 7];
+  return 440 * 2 ** ((midi - 69) / 12);
+}
+
+const GB_VOICES = {
+  kick: (t, v) => { gbTone(t, { from: 160, to: 46, drop: 0.11, peak: v, decay: 0.36 }); gbHiss(t, { freq: 2400, peak: v * 0.16, decay: 0.014 }); },
+  snare: (t, v) => { gbTone(t, { type: 'triangle', from: 250, to: 175, peak: v * 0.5, decay: 0.11 }); gbHiss(t, { freq: 1500, peak: v * 0.5, decay: 0.17 }); },
+  clap: (t, v) => {
+    [0, 0.011, 0.023].forEach((gap) => gbHiss(t + gap, { type: 'bandpass', freq: 1400, q: 1.2, peak: v * 0.6, decay: 0.02 }));
+    gbHiss(t + 0.03, { type: 'bandpass', freq: 1300, q: 0.9, peak: v * 0.6, decay: 0.17 });
+  },
+  rim: (t, v) => { gbTone(t, { type: 'triangle', from: 1750, to: 1150, drop: 0.02, peak: v * 0.5, decay: 0.035 }); gbHiss(t, { type: 'bandpass', freq: 3200, peak: v * 0.25, decay: 0.02 }); },
+  tom: (t, v) => gbTone(t, { from: 210, to: 125, drop: 0.12, peak: v * 0.55, decay: 0.2 }),
+  closedHat: (t, v) => {
+    gbOpenHat?.gain.cancelScheduledValues(t);
+    gbOpenHat?.gain.setTargetAtTime(0.0001, t, 0.012);
+    gbOpenHat = null;
+    gbHiss(t, { freq: 8200, peak: v * 0.3, decay: 0.045 });
+  },
+  openHat: (t, v) => { gbOpenHat = gbHiss(t, { freq: 7400, peak: v * 0.27, decay: 0.26 }); },
+  shaker: (t, v) => gbHiss(t, { type: 'bandpass', freq: 6200, q: 0.8, peak: v * 0.28, decay: 0.06, attack: 0.018 }),
+  bass: (t, v, hit, step, groove) => {
+    const freq = bassFreq(groove, hit.note ?? 0);
+    let osc;
+    if (groove.bass === 'synth') {
+      gbTone(t, { from: freq, peak: v * 0.35, decay: 0.2 });
+      osc = gbTone(t, { type: 'sawtooth', from: freq * 2, peak: v * 0.26, decay: 0.19, filter: 420 });
+    } else if (groove.bass === 'log') {
+      osc = gbTone(t, { from: freq * 2.1, to: freq, drop: 0.035, peak: v * 0.62, decay: 0.34 });
+      gbTone(t, { type: 'triangle', from: freq * 3, to: freq * 2, drop: 0.03, peak: v * 0.2, decay: 0.12 });
+    } else {
+      osc = gbTone(t, { from: freq, peak: v * 0.6, decay: 0.6 });
+      gbTone(t, { type: 'triangle', from: freq * 2, peak: v * 0.22, decay: 0.42, filter: 300 });
+    }
+    if (hit.glide) {
+      const line = gbBeats[gbNow].bass;
+      for (let i = 1; i <= 16; i += 1) {
+        const next = line[(step + i) % 16];
+        if (!next) continue;
+        // A slide that comes back to the same note rises a fourth, as drill 808s do
+        const target = bassFreq(groove, next.note === hit.note ? 3 : next.note ?? 0);
+        osc.frequency.setValueAtTime(freq, t + 0.1);
+        osc.frequency.exponentialRampToValueAtTime(target, t + 0.24);
+        break;
+      }
+    }
+  },
+};
+
+const gbBar = () => (60 / GROOVES[gbNow].bpm) * 4;
+function gbStepTime(index) {
+  const swing = index % 2 ? (GROOVES[gbNow].swing - 0.5) * 2 : 0;
+  return gbBarStart + ((index + swing) / 16) * gbBar();
+}
+function gbSchedule() {
+  const groove = GROOVES[gbNow];
+  while (gbStepTime(gbStepIndex) < gbCtx.currentTime + 0.12) {
+    const t = gbStepTime(gbStepIndex);
+    const step = gbStepIndex % 16;
+    if (t > gbCtx.currentTime - 0.03) {
+      for (const part of gbPartNames()) {
+        const hit = gbBeats[gbNow][part][step];
+        if (hit && !gbMuted.has(part)) GB_VOICES[part](Math.max(t, gbCtx.currentTime), GB_VELOCITY[hit.v], hit, step, groove);
+      }
+    }
+    gbStepIndex += 1;
   }
-  const column = e.target.closest('.tt-day');
-  if (column && wayPicked) moveStop(wayPicked, Number(column.dataset.day));
+}
+
+function gbLight(step) {
+  if (step === gbLitStep) return;
+  gbLitStep = step;
+  gbRings.querySelectorAll('.lit').forEach((el) => el.classList.remove('lit'));
+  gbPartsEl.querySelectorAll('.lit').forEach((el) => el.classList.remove('lit'));
+  if (step < 0) return;
+  gbPartNames().forEach((part, ring) => {
+    if (!gbBeats[gbNow][part][step]) return;
+    gbCells[ring][step].classList.add('lit');
+    if (!gbMuted.has(part)) gbPartsEl.children[ring].classList.add('lit');
+  });
+}
+function gbPaint() {
+  const heard = gbCtx.currentTime - (gbCtx.outputLatency || 0);
+  const turn = Math.max(0, (heard - gbBarStart) / gbBar());
+  gbSweep.style.setProperty('--turn', `${((turn % 1) * 360).toFixed(1)}deg`);
+  gbLight(heard < gbBarStart ? -1 : Math.floor((turn % 1) * 16));
+  gbFrame = requestAnimationFrame(gbPaint);
+}
+
+async function gbStart() {
+  gbAudio();
+  gb.classList.add('playing');
+  gbPlay.setAttribute('aria-label', 'Stop the beat');
+  await gbCtx.resume();
+  if (!gb.classList.contains('playing') || gbTimer) return;
+  gbBarStart = gbCtx.currentTime + 0.06;
+  gbStepIndex = 0;
+  gbOut.gain.setTargetAtTime(0.7, gbCtx.currentTime, 0.005);
+  gbSchedule();
+  gbTimer = setInterval(gbSchedule, 25);
+  gbPaint();
+}
+function gbStop() {
+  if (!gb.classList.contains('playing')) return;
+  gb.classList.remove('playing');
+  gbPlay.setAttribute('aria-label', 'Play the beat');
+  clearInterval(gbTimer);
+  gbTimer = 0;
+  cancelAnimationFrame(gbFrame);
+  gbLight(-1);
+  gbOut.gain.setTargetAtTime(0, gbCtx.currentTime, 0.02);
+}
+
+function pickGroove(index) {
+  if (index !== gbNow) {
+    const turn = gbTimer ? (gbCtx.currentTime - gbBarStart) / gbBar() : 0;
+    gbNow = index;
+    gbMuted.clear();
+    gbLight(-1);
+    drawGroove();
+    // Keep the needle where it is and carry on at the new tempo
+    if (gbTimer) {
+      gbBarStart = gbCtx.currentTime - (turn % 1) * gbBar();
+      gbStepIndex = Math.ceil((turn % 1) * 16);
+    }
+  }
+  if (!gbTimer) gbStart();
+}
+
+function gbToggle(ring, step) {
+  const part = gbPartNames()[ring];
+  const line = gbBeats[gbNow][part];
+  const original = loadGroove(GROOVES[gbNow])[part][step];
+  line[step] = line[step] ? null : original || { v: 'hit', note: 0 };
+  gbCells[ring][step].style.setProperty('--lag', '0ms');
+  drawCell(ring, step);
+  gbEdited[gbNow] = true;
+  gbReset.hidden = false;
+  // Hear the hit you just added, unless the beat is about to play it anyway
+  if (line[step] && !gbTimer) {
+    gbAudio();
+    gbCtx.resume().then(() => {
+      gbOut.gain.setValueAtTime(0.7, gbCtx.currentTime);
+      GB_VOICES[part](gbCtx.currentTime + 0.01, GB_VELOCITY[line[step]?.v || 'hit'], { ...(line[step] || { note: 0 }), glide: false }, step, GROOVES[gbNow]);
+    });
+  }
+}
+
+function gbFocusCell(ring, step, move = true) {
+  gbCells[gbFocus[0]][gbFocus[1]].setAttribute('tabindex', '-1');
+  gbFocus = [ring, step];
+  const cell = gbCells[ring][step];
+  cell.setAttribute('tabindex', '0');
+  if (move) cell.focus();
+}
+
+buildDisc();
+buildCrate();
+drawGroove();
+gbFocusCell(0, 0, false);
+gbPlay.addEventListener('click', () => (gb.classList.contains('playing') ? gbStop() : gbStart()));
+gbRings.addEventListener('click', (e) => {
+  const cell = e.target.closest('.gb-hit');
+  if (!cell) return;
+  const ring = Number(cell.dataset.ring);
+  const step = Number(cell.dataset.step);
+  gbFocusCell(ring, step, false);
+  gbToggle(ring, step);
 });
-wayDays.addEventListener('keydown', (e) => {
-  const li = e.target.closest('.tt-stop');
-  if (!li) return;
-  if (e.key === 'Enter' || e.key === ' ') {
+gbRings.addEventListener('keydown', (e) => {
+  const [ring, step] = gbFocus;
+  const moves = { ArrowRight: [0, 1], ArrowLeft: [0, -1], ArrowUp: [1, 0], ArrowDown: [-1, 0] };
+  if (moves[e.key]) {
     e.preventDefault();
-    li.click();
-  } else if (wayPicked && /^[1-3]$/.test(e.key)) {
-    moveStop(wayPicked, Number(e.key) - 1);
-  } else if (wayPicked && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) {
+    const [dr, ds] = moves[e.key];
+    gbFocusCell(Math.min(GB_RADII.length - 1, Math.max(0, ring + dr)), (step + ds + 16) % 16);
+  } else if (e.key === ' ' || e.key === 'Enter') {
     e.preventDefault();
-    const from = wayPlan.findIndex((d) => d.includes(wayPicked));
-    const to = Math.min(2, Math.max(0, from + (e.key === 'ArrowRight' ? 1 : -1)));
-    if (to !== from) moveStop(wayPicked, to);
-  } else if (e.key === 'Escape') {
-    wayPicked = null;
-    renderWaystub(li.dataset.id);
+    gbToggle(ring, step);
   }
 });
-renderWaystub();
+gbPartsEl.addEventListener('click', (e) => {
+  const button = e.target.closest('.gb-part');
+  if (!button) return;
+  const part = button.dataset.part;
+  if (gbMuted.has(part)) gbMuted.delete(part); else gbMuted.add(part);
+  button.setAttribute('aria-pressed', String(gbMuted.has(part)));
+  gbCells[gbPartNames().indexOf(part)][0].parentNode.classList.toggle('muted', gbMuted.has(part));
+});
+gbReset.addEventListener('click', () => {
+  gbBeats[gbNow] = loadGroove(GROOVES[gbNow]);
+  gbEdited[gbNow] = false;
+  drawGroove();
+  gbPlay.focus();
+});
+// Never play to an empty room
+new IntersectionObserver((entries) => { if (!entries[0].isIntersecting) gbStop(); }).observe(gb);
+document.addEventListener('visibilitychange', () => { if (document.hidden) gbStop(); });
+
+/* ---------- Losing the Plot: the request slides out of the window ---------- */
+
+// The essay's own sample run. u you, t the agent thinks, c it calls a tool, o the tool answers.
+const PLOT_RUN = [
+  ['u', 'Fix the failing invoice test.', 40],
+  ['t', 'Plan: run the test, read the failure', 70, 'Fix the failing invoice test.'],
+  ['c', 'npm test invoice', 30],
+  ['o', '1 failed: expected 2026-03-01', 820],
+  ['t', 'The due date is off by one day', 90],
+  ['c', 'read invoice.ts', 25],
+  ['o', 'invoice.ts, 212 lines', 1150],
+  ['t', 'addDays() gets a local date', 100],
+  ['c', 'read utils/date.ts', 25],
+  ['o', 'date.ts, 340 lines', 1600],
+  ['t', 'date.ts has three formatters', 110, 'Find the off-by-one in the invoice date.'],
+  ['c', 'grep formatDate', 25],
+  ['o', '41 matches in 17 files', 640],
+  ['t', 'Many callers. Careful.', 70],
+  ['c', 'read report.ts', 25],
+  ['o', 'report.ts, 180 lines', 900],
+  ['t', 'report.ts uses another formatter', 90, 'Understand the date helpers.'],
+  ['c', 'read export.ts', 25],
+  ['o', 'export.ts, 150 lines', 760],
+  ['t', 'These should be one function', 80, 'Understand the date helpers.'],
+  ['c', 'npm test', 30],
+  ['o', '1 failed, 212 passed', 980],
+  ['t', 'Only the invoice test fails', 60],
+  ['c', 'read invoice.test.ts', 25],
+  ['o', 'invoice.test.ts', 520],
+  ['t', 'The test builds the date in UTC', 80],
+  ['c', 'edit date.ts: add toUTCDate()', 60],
+  ['o', 'edit applied', 40],
+  ['t', 'Better: every formatter should use it', 90, 'Make the date helpers consistent.'],
+  ['c', 'edit date.ts: rewrite formatDate', 120],
+  ['o', 'edit applied', 40],
+  ['c', 'npm test', 30],
+  ['o', '4 failed, 209 passed', 1100],
+  ['t', 'Report tests break on time zones', 90],
+  ['c', 'edit report.ts', 110],
+  ['o', 'edit applied', 40],
+  ['c', 'npm run lint', 30],
+  ['o', 'lint: 23 warnings', 700],
+  ['t', 'Fix the lint while here', 60, 'Clean up the date code.'],
+  ['c', 'edit 6 files', 180],
+  ['t', 'Next: unify date formatting everywhere', 80, 'Unify date formatting across the codebase.'],
+  ['o', 'edits applied', 60],
+  ['c', 'npm test', 30],
+  ['o', '7 failed, 206 passed', 1200],
+  ['t', 'Export snapshots need updating', 70],
+  ['c', 'npm test -- -u', 30],
+  ['o', '12 snapshots updated', 400],
+  ['t', 'Now the CSV export', 70, 'Unify date formatting across the codebase.'],
+  ['c', 'read csv.ts', 25],
+  ['o', 'csv.ts, 260 lines', 1300],
+  ['t', 'csv.ts has its own date parser', 80],
+  ['c', 'edit csv.ts', 150],
+  ['o', 'edit applied', 40],
+  ['c', 'npm test', 30],
+  ['o', '2 failed, 211 passed', 1050],
+  ['t', 'Two snapshot diffs left', 70],
+  ['c', 'npm test -- -u', 30],
+  ['o', '2 snapshots updated', 200],
+  ['t', 'All tests pass', 90],
+  ['t', 'Done: refactored date utilities in 9 files', 80, 'Report: refactored the date utilities in 9 files.'],
+];
+const PLOT_WINDOW = 10000;
+const PLOT_WHO = { u: 'You', t: 'The agent thinks', c: 'The agent calls', o: 'A tool answers' };
+const plot = document.querySelector('.plot');
+const plotSlips = plot.querySelector('.plot-slips');
+const plotRange = plot.querySelector('#plot-range');
+const plotPlay = plot.querySelector('.plot-play');
+const plotOut = Object.fromEntries(['step', 'label', 'request', 'goal'].map((key) => [key, plot.querySelector(`[data-plot="${key}"]`)]));
+let plotTimer = 0;
+let plotStep = 0;
+
+let plotTotal = 0;
+const plotGone = PLOT_RUN.findIndex(([, , tokens]) => (plotTotal += tokens) > PLOT_WINDOW) + 1;
+for (const [type, , tokens] of PLOT_RUN) {
+  const slip = Object.assign(document.createElement('span'), { className: 'plot-slip', hidden: true });
+  slip.dataset.t = type;
+  slip.style.setProperty('--t', tokens);
+  plotSlips.append(slip);
+}
+
+function showPlot(step) {
+  const forward = step === plotStep + 1;
+  plotStep = step;
+  [...plotSlips.children].forEach((slip, i) => {
+    slip.hidden = i >= step;
+    slip.classList.toggle('new', forward && i === step - 1);
+  });
+  const [type, label] = PLOT_RUN[step - 1];
+  const gone = step >= plotGone;
+  plot.classList.toggle('gone', gone);
+  plotOut.step.textContent = `Step ${step} of ${PLOT_RUN.length}`;
+  plotOut.label.textContent = `${PLOT_WHO[type]}: ${label}`;
+  plotOut.request.textContent = gone ? `Out of view since step ${plotGone}` : 'In view';
+  const goal = PLOT_RUN.slice(0, step).findLast((row) => row[3])?.[3];
+  plotOut.goal.textContent = goal ? `“${goal}”` : '…';
+  plotRange.value = step;
+  plotRange.setAttribute('aria-valuetext', `Step ${step}. Your request is ${gone ? 'out of view' : 'in view'}. ${goal ? `The agent says: ${goal}` : ''}`);
+}
+function stopPlot() {
+  clearInterval(plotTimer);
+  plotTimer = 0;
+  plotPlay.textContent = plotStep >= PLOT_RUN.length ? 'Replay' : 'Play';
+}
+plotPlay.addEventListener('click', () => {
+  if (plotTimer) { stopPlot(); return; }
+  if (plotStep >= PLOT_RUN.length) showPlot(1);
+  plotPlay.textContent = 'Pause';
+  plotTimer = setInterval(() => {
+    showPlot(plotStep + 1);
+    if (plotStep >= PLOT_RUN.length) stopPlot();
+  }, 260);
+});
+plotRange.addEventListener('input', () => {
+  showPlot(Number(plotRange.value));
+  stopPlot();
+});
+showPlot(30);
 
 /* ---------- Papers: swap the top sheet ---------- */
 
@@ -1615,7 +2018,8 @@ const FILES = {
   'realcheck.md': 'RealCheck (2026, Chrome extension, in store review)\nGrades product reviews from A to F on Amazon, Flipkart, Walmart, Myntra and more. Runs entirely in your browser.',
   'clypso.md': 'Clypso (building)\nYouTube video in, summary, key points, quotes, chapters, SEO and social posts out. The website is up; the product is still being built.\nhttps://clypso-eta.vercel.app',
   'treadle.md': 'Treadle (2026, UI concept)\nA product page for a foot pedal that runs AI agents while your foot is down. Concept. No pedal exists.\nhttps://treadle-pedal.vercel.app',
-  'waystub.md': 'Waystub (in planning)\nA trip planner set as a railway timetable. Drag a stop and every time and warning follows.',
+  'groovebox.md': 'Groovebox (building)\nA library of drum patterns you can play, change and export as MIDI or WAV. 36 patterns, 12 genres.',
+  'losing-the-plot.md': 'Losing the Plot (2026, live)\nA playable essay in five chapters on how AI agents fail.\nhttps://losing-the-plot.vercel.app',
   'about.md': 'Harsh Vardhan Singh Chauhan\nPeople call him Harsh. Friends call him Vardhan.\nForward Deployed Engineer at InboxKit. Builds AI agents and gets them working for real customers.\nHaryana, India.',
   'now.md': NOW,
   'inboxkit.md': 'Forward Deployed Engineer, InboxKit (Apr 2026 to now, remote, Dubai)\n- The engineer enterprise customers work with when something breaks\n- Runs onboarding, implementation and the procedures behind them\n- Turns customer requirements into fixes and features',
@@ -1630,7 +2034,7 @@ const FILES = {
 };
 
 const FILE_EXHIBITS = {
-  'stamp.md': 'stamp', 'realcheck.md': 'realcheck', 'clypso.md': 'clypso', 'treadle.md': 'treadle', 'waystub.md': 'waystub',
+  'stamp.md': 'stamp', 'realcheck.md': 'realcheck', 'clypso.md': 'clypso', 'treadle.md': 'treadle', 'groovebox.md': 'groovebox', 'losing-the-plot.md': 'losing-the-plot',
   'inboxkit.md': 'inboxkit', 'arcflip.md': 'arcflip', 'research-assistant.md': 'assistant', 'krishi.md': 'krishi',
   'talentscout.md': 'talentscout', 'redditmind.md': 'redditmind', 'papers.md': 'papers', 'bennett.md': 'bennett', 'contact.md': 'contact',
 };
@@ -2019,7 +2423,7 @@ if (finePointer && !reduced) {
   addEventListener('pointermove', (e) => {
     tx = e.clientX; ty = e.clientY;
     cursor.classList.add('on');
-    cursor.classList.toggle('big', !!e.target.closest('a, button, input, textarea, label, [role="tab"], .tt-stop, .pedal'));
+    cursor.classList.toggle('big', !!e.target.closest('a, button, input, textarea, label, [role="tab"], [role="checkbox"], .pedal'));
   });
   addEventListener('pointerdown', () => cursor.classList.add('down'));
   addEventListener('pointerup', () => cursor.classList.remove('down'));
@@ -2067,7 +2471,7 @@ if (finePointer && !reduced) {
     card.classList.add('tilt');
     card.append(Object.assign(document.createElement('span'), { className: 'tilt-glare' }));
     card.addEventListener('pointermove', (e) => {
-      if (e.target.closest('input, textarea, .tt-days, .pedal, .chat, .weights, input[type="range"]')) return;
+      if (e.target.closest('input, textarea, .gb, .plot, .pedal, .chat, .weights, input[type="range"]')) return;
       const box = card.getBoundingClientRect();
       const px = (e.clientX - box.left) / box.width;
       const py = (e.clientY - box.top) / box.height;
@@ -2084,7 +2488,7 @@ if (finePointer && !reduced) {
 if (!reduced) {
   // A green ring bursts from wherever a button or link is pressed
   addEventListener('pointerdown', (e) => {
-    if (!e.target.closest('button, a, [role="tab"], .tt-stop, .pedal')) return;
+    if (!e.target.closest('button, a, [role="tab"], [role="checkbox"], .pedal')) return;
     const burst = document.createElement('span');
     burst.className = 'burst';
     burst.style.left = `${e.clientX}px`;
